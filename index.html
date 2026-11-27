@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213d">
+<title>congécole</title>
+<style>
+:root{--bg:#eef3f7;--card:#fff;--ink:#14213d;--mute:#5b6b82;--line:#d5dee8;--ok:#2e8b57;--mid:#d98e04;--hi:#c8372d;--r:#14213d}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1526;--card:#16213a;--ink:#eaf0f8;--mute:#9fb0c7;--line:#2a3a58}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:30rem;margin:0 auto;padding:1.25rem}
+h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.55rem .8rem}
+button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.day{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem;margin-bottom:1rem}
+.day h2{margin:0 0 .2rem;font-size:1rem;color:var(--mute);font-weight:600}
+.verdict{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:.2rem 0}
+.bar{height:.9rem;border-radius:1rem;background:linear-gradient(90deg,var(--ok),var(--mid) 50%,var(--hi));position:relative;margin:.8rem 0 .3rem}
+.bar i{position:absolute;top:-.3rem;width:.35rem;height:1.5rem;background:var(--ink);border-radius:.2rem;border:2px solid var(--card);transform:translateX(-50%)}
+.why{margin:.6rem 0 0;padding:0;list-style:none;color:var(--mute);font-size:.92rem}
+.why li{padding:.15rem 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin-top:.8rem;font-size:.85rem;color:var(--mute)}
+.stats b{display:block;color:var(--ink);font-size:1.1rem}
+.news{border-left:4px solid var(--line);padding:.2rem 0 .2rem .8rem;color:var(--mute);font-size:.92rem}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+small{color:var(--mute);display:block;margin-top:1rem}
+:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>congécole</h1>
+    <select id="reg" aria-label="Région"></select>
+  </header>
+  <div id="out"><p>Chargement des prévisions…</p></div>
+  <div class="row">
+    <button class="primary" id="notif">Activer les notifications</button>
+    <button id="refresh">Actualiser</button>
+  </div>
+  <div class="news" id="news">Annonces officielles : à brancher (centre de services scolaire, Radio-Canada, Info-Tempête). Cette version estime seulement le risque à partir de la météo.</div>
+  <small>Estimation indicative, pas une annonce officielle. Fiez-vous toujours à l’avis de votre centre de services scolaire.</small>
+</main>
+<script>
+const REGIONS={
+ "Québec / Neuville":[46.87,-71.58],"Montréal":[45.50,-73.57],"Laval":[45.61,-73.71],
+ "Gatineau":[45.48,-75.70],"Sherbrooke":[45.40,-71.89],"Trois-Rivières":[46.35,-72.55],
+ "Saguenay":[48.43,-71.07],"Rimouski":[48.45,-68.52],"Lévis":[46.80,-71.18],"Drummondville":[45.88,-72.48]
+};
+const $=s=>document.querySelector(s);
+const reg=$("#reg");
+Object.keys(REGIONS).forEach(n=>reg.add(new Option(n,n)));
+try{reg.value=localStorage.getItem("reg")||"Québec / Neuville"}catch(e){}
+
+function score(d){
+  let s=0,why=[];
+  const sn=d.snow,t=d.tmin,g=d.gust;
+  if(sn>=25){s+=55;why.push(`Très forte neige : ${sn.toFixed(0)} cm`)}
+  else if(sn>=15){s+=42;why.push(`Forte neige : ${sn.toFixed(0)} cm`)}
+  else if(sn>=8){s+=22;why.push(`Neige modérée : ${sn.toFixed(0)} cm`)}
+  if(d.frz){s+=38;why.push("Pluie verglaçante ou bruine verglaçante prévue")}
+  if(t<=-35){s+=40;why.push(`Froid extrême : ${t.toFixed(0)} °C ressenti`)}
+  else if(t<=-30){s+=25;why.push(`Grand froid : ${t.toFixed(0)} °C ressenti`)}
+  if(g>=70){s+=18;why.push(`Rafales de ${g.toFixed(0)} km/h (poudrerie)`)}
+  else if(g>=50&&sn>=5){s+=10;why.push(`Rafales de ${g.toFixed(0)} km/h avec neige`)}
+  if(!why.length)why.push("Aucun phénomène majeur prévu");
+  return {s:Math.min(100,s),why};
+}
+function label(s){return s>=70?["Fermeture probable","var(--hi)"]:s>=40?["Fermeture possible","var(--mid)"]:s>=20?["Risque faible","var(--mid)"]:["Écoles ouvertes","var(--ok)"]}
+
+async function load(){
+  const [lat,lon]=REGIONS[reg.value];
+  try{localStorage.setItem("reg",reg.value)}catch(e){}
+  $("#out").innerHTML="<p>Chargement…</p>";
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=apparent_temperature,snowfall,wind_gusts_10m,weather_code&timezone=America%2FToronto&forecast_days=3`;
+    const j=await (await fetch(u)).json();
+    const H=j.hourly,days={};
+    H.time.forEach((t,i)=>{
+      const day=t.slice(0,10),h=+t.slice(11,13);
+      // fenêtre qui compte pour la décision : 22 h la veille jusqu’à 16 h
+      if(h<5||h>16)return;
+      const d=days[day]??={snow:0,tmin:99,gust:0,frz:false};
+      d.snow+=H.snowfall[i]||0;
+      d.tmin=Math.min(d.tmin,H.apparent_temperature[i]);
+      d.gust=Math.max(d.gust,H.wind_gusts_10m[i]);
+      if([56,57,66,67].includes(H.weather_code[i]))d.frz=true;
+    });
+    const keys=Object.keys(days).slice(0,3);
+    const fmt=new Intl.DateTimeFormat("fr-CA",{weekday:"long",day:"numeric",month:"long"});
+    let html="",first=null;
+    keys.forEach((k,i)=>{
+      const d=days[k],r=score(d),[txt,col]=label(r.s);
+      if(i===1)first={txt,s:r.s};
+      const name=i===0?"Aujourd’hui":i===1?"Demain":fmt.format(new Date(k+"T12:00"));
+      html+=`<section class="day"><h2>${name} <span style="font-weight:400">· 5 h à 16 h</span></h2>
+      <div class="verdict" style="color:${col}">${txt}</div>
+      <div class="bar" aria-label="Risque ${r.s} sur 100"><i style="left:${Math.max(2,Math.min(98,r.s))}%"></i></div>
+      <div style="font-size:.85rem;color:var(--mute)">Risque estimé : ${r.s} / 100</div>
+      <div class="stats"><div><b>${d.snow.toFixed(0)} cm</b>neige</div><div><b>${d.tmin.toFixed(0)} °C</b>ressenti min.</div><div><b>${d.gust.toFixed(0)} km/h</b>rafales max.</div></div>
+      <ul class="why">${r.why.map(w=>`<li>${w}</li>`).join("")}</ul></section>`;
+    });
+    $("#out").innerHTML=html;
+    if(first&&first.s>=40&&"Notification"in window&&Notification.permission==="granted")
+      new Notification("congécole",{body:`Demain (${reg.value}) : ${first.txt.toLowerCase()}.`});
+  }catch(e){
+    $("#out").innerHTML="<p>Impossible de charger la météo. Vérifiez votre connexion.</p>";
+  }
+}
+$("#notif").onclick=async()=>{
+  if(!("Notification"in window))return alert("Notifications non prises en charge ici.");
+  const p=await Notification.requestPermission();
+  $("#notif").textContent=p==="granted"?"Notifications activées":"Notifications refusées";
+  if(p==="granted")load();
+};
+$("#refresh").onclick=load;reg.onchange=load;load();
+</script>
+</body>
+</html>
