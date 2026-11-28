@@ -38,6 +38,7 @@ li:first-child{border-top:0}
 .tag{font-size:.8rem;font-weight:700;border-radius:.4rem;padding:.1rem .4rem;color:#fff}
 .closed{background:var(--hi)}.open{background:var(--ok)}
 .err{background:#fde8e6;color:#7a1f18;border-radius:.6rem;padding:.6rem .8rem;font-size:.88rem;margin-bottom:1rem}
+#meteo{min-height:13rem}#statut{min-height:3.4rem}.busy{opacity:.5;transition:opacity .2s}
 footer{font-size:.82rem;color:var(--mute)}
 footer a{color:inherit}
 :focus-visible{outline:3px solid var(--mid);outline-offset:2px}
@@ -59,7 +60,8 @@ footer a{color:inherit}
   <button class="primary" id="suivre">Activer les notifications pour cette école</button>
 </section>
 
-<section class="card"><h2>Écoles suivies</h2><ul id="suivies"></ul></section>
+<section class="card"><h2>Écoles suivies</h2><ul id="suivies"></ul>
+  <button class="sm" id="testnotif" style="margin-top:.6rem">Tester une notification</button></section>
 
 <section class="card">
   <button id="voir">Voir les écoles fermées</button>
@@ -171,7 +173,7 @@ function refreshSchool(){
   $("#statut").innerHTML=`<span class="mute">${s.cs}</span><br>`+(!CONFIG.closuresUrl?"Annonces de fermeture : pas encore de source connectée.":
     c?`<span class="tag closed">Fermée</span> ${c.date&&c.date!==today()?c.date:"aujourd’hui"}${c.time?" · annoncée à "+c.time:""}${c.source?" · source : "+c.source:""}`:`<span class="tag open">Ouverte</span> aucune fermeture annoncée`);
   $("#suivre").textContent=followed().some(x=>x.id===id)?"Ne plus suivre cette école":"Activer les notifications pour cette école";
-  meteo(s);
+  if(id!==lastMeteo){lastMeteo=id;meteo(s)}
 }
 async function toggleFollow(){
   const id=$("#eco").value,s=SCHOOLS.get(id);let f=followed();
@@ -191,11 +193,15 @@ function renderFollowed(){
     b.onclick=()=>{store.set("follow",followed().filter(x=>x.id!==s.id));renderFollowed();refreshSchool()};
     li.appendChild(b);u.appendChild(li)});
 }
+function notify(t,o){
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(r=>r.showNotification(t,o));return}}catch(e){}
+  try{new Notification(t,o)}catch(e){}
+}
 function checkNotifs(){
   if(!("Notification"in window)||Notification.permission!=="granted")return;
   const sent=store.get("sent",{});
   followed().forEach(s=>{const c=closure(s.id),k=s.id+(c?.date||today());
-    if(c&&!sent[k]){new Notification("congécole",{body:`${s.name} (${s.city}) : fermée ${c.date&&c.date!==today()?"le "+c.date:"aujourd’hui"}.`,icon:"icon-192.png"});sent[k]=1}});
+    if(c&&!sent[k]){notify("congécole",{body:`${s.name} (${s.city}) : fermée ${c.date&&c.date!==today()?"le "+c.date:"aujourd’hui"}.`,icon:"icon-192.png"});sent[k]=1}});
   store.set("sent",sent);
 }
 function showClosed(){
@@ -221,7 +227,7 @@ function score(d){let s=0,w=[];
   if(d.gust>=70){s+=18;w.push(`Rafales de ${d.gust.toFixed(0)} km/h`)}else if(d.gust>=50&&d.snow>=5){s+=10;w.push(`Rafales de ${d.gust.toFixed(0)} km/h avec neige`)}
   if(!w.length)w.push("Aucun phénomène majeur prévu");return{s:Math.min(100,s),w}}
 const lab=s=>s>=70?["Fermeture probable","var(--hi)"]:s>=40?["Fermeture possible","var(--mid)"]:s>=20?["Risque faible","var(--mid)"]:["Risque très faible","var(--ok)"];
-let mseq=0;
+let mseq=0,lastMeteo=null;
 async function meteo(s){
   const my=++mseq;
   let la=s.lat,lo=s.lon;
@@ -229,7 +235,7 @@ async function meteo(s){
     if(g.length){la=g.reduce((a,x)=>a+x.lat,0)/g.length;lo=g.reduce((a,x)=>a+x.lon,0)/g.length}else{la=46.8;lo=-71.2}}
   const t=nextWeekday(),key=t.toISOString().slice(0,10);
   const label=new Intl.DateTimeFormat("fr-CA",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}).format(t);
-  $("#meteo").textContent="Chargement de la météo…";
+  const m=$("#meteo");m.classList.add("busy");
   try{
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(3)}&longitude=${lo.toFixed(3)}&hourly=apparent_temperature,snowfall,wind_gusts_10m,weather_code&timezone=America%2FToronto&forecast_days=7`);
     if(!r.ok)throw new Error("HTTP "+r.status);
@@ -243,7 +249,7 @@ async function meteo(s){
     $("#meteo").innerHTML=`<h2>Prévisions · ${label} · ${s.city}</h2><div class="verdict" style="color:${col}">${txt}</div>
     <div class="bar"><i style="left:${Math.max(2,Math.min(98,sc.s))}%"></i></div><div class="mute">Risque estimé : ${sc.s} / 100 · ${d.snow.toFixed(0)} cm · ${d.tmin.toFixed(0)} °C ressenti · rafales ${d.gust.toFixed(0)} km/h (5 h à 16 h)</div>
     <ul>${sc.w.map(x=>`<li class="mute">${x}</li>`).join("")}</ul>`;
-  }catch(e){if(my===mseq)$("#meteo").textContent="Impossible de charger la météo ("+e.message+").";}
+  }catch(e){lastMeteo=null;if(my===mseq)$("#meteo").textContent="Impossible de charger la météo ("+e.message+").";}finally{if(my===mseq)m.classList.remove("busy")}
 }
 function sources(){
   const S=(INFO&&INFO.sources)||[];if(!S.length)return;
@@ -257,7 +263,12 @@ function sources(){
   catch(e){$("#err").hidden=false;$("#err").textContent="Impossible de charger la liste des écoles. Les fichiers data/public.csv, data/prive.csv et data/gouv.csv doivent se trouver à côté de index.html. Détail : "+e.message;$("#reg").innerHTML="";$("#meteo").textContent="";return}
   if(FAILS.length){$("#err").hidden=false;$("#err").textContent="Liste incomplète, fichier non chargé : "+FAILS.join(" | ")}
   fillRegions();fillSchools();renderFollowed();sources();checkNotifs();
-  $("#reg").onchange=()=>{$("#rech").value="";fillSchools()};$("#niv").onchange=()=>fillSchools();$("#rech").oninput=()=>fillSchools();$("#eco").onchange=refreshSchool;
+  $("#reg").onchange=()=>{$("#rech").value="";fillSchools()};$("#niv").onchange=()=>fillSchools();let tm;$("#rech").oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>fillSchools(),250)};$("#eco").onchange=refreshSchool;
+  $("#testnotif").onclick=async()=>{
+    if(!("Notification"in window))return alert("Notifications non prises en charge ici (sur iPhone, ajoutez d’abord l’app à l’écran d’accueil).");
+    let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();
+    if(p!=="granted")return alert("Notifications refusées : activez-les dans les réglages du téléphone.");
+    notify("congécole",{body:"Ceci est un test : les notifications fonctionnent.",icon:"icon-192.png"})};
   $("#suivre").onclick=toggleFollow;$("#voir").onclick=showClosed;
 })();
 </script>
