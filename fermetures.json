@@ -1,11 +1,20 @@
 {
  "updated": "2026-11-28 12 h 10",
- "updatedAt": "2026-11-28T17:10:37.910Z",
+ "updatedAt": "2026-11-28T17:10:52.063Z",
  "sources": [
   {
    "name": "CSS des Découvreurs – Nouvelles",
    "url": "https://www.cssdd.gouv.qc.ca/nouvelles/"
   }
  ],
- "closures": []
+ "closures": [
+  {
+   "cs": "Centre de services scolaire des Découvreurs",
+   "date": "2026-11-28",
+   "time": "12 h 10",
+   "source": "TEST (simulation)",
+   "url": "",
+   "note": "Ceci est un test."
+  }
+ ]
 }
