@@ -1,8 +1,8 @@
 [
   {
-    "enabled": false,
-    "name": "EXEMPLE : nom du centre de services scolaire",
-    "cs": "Nom exact du centre de services scolaire",
-    "url": "https://adresse-de-la-page-avis-de-fermeture"
+    "enabled": true,
+    "name": "Centre de services scolaire des Découvreurs",
+    "cs": "Centre de services scolaire des Découvreurs",
+    "url": "https://www.cssdd.gouv.qc.ca/"
   }
 ]
