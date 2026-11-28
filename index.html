@@ -4,86 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#19acd3">
+<meta name="description" content="Fermetures d’écoles au Québec : prévisions et annonces">
 <title>Congécole</title>
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="shortcut icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="shortcut icon" href="img/favicon.ico">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Congécole">
 <style>
-:root{--bg:#eef3f7;--card:#fff;--ink:#19acd3;--mute:#5b6b82;--line:#d5dee8;--ok:#2e8b57;--mid:#d98e04;--hi:#c8372d}
-@media (prefers-color-scheme:dark){:root{--bg:#0d1526;--card:#16213a;--ink:#eaf0f8;--mute:#9fb0c7;--line:#2a3a58}}
+:root{--bg:#f3f5f7;--card:#fff;--ink:#14212b;--mute:#566574;--line:#d9dfe5;--ctl:#8794a1;--logo:#19acd3;--brand:#0b7a9c;--brand-d:#085f79;--on:#fff;--ok:#1d7a46;--mid:#9a5b00;--hi:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17212c;--ink:#e8eef3;--mute:#9aa9b6;--line:#2a3948;--ctl:#5d6f80;--brand:#4cc3e6;--brand-d:#7fd6f0;--on:#08202a;--ok:#4cc38a;--mid:#e0a03a;--hi:#ff7b72}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next",Avenir,"Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-main{max-width:32rem;margin:0 auto;padding:1.25rem}
-header{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
-header img{width:2.6rem;height:2.6rem;border-radius:.6rem}
-h1{font-size:1.5rem;margin:0;letter-spacing:-.02em}
-h2{font-size:1rem;margin:0 0 .6rem}
-select,button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:.6rem .8rem;width:100%}
-button{cursor:pointer;font-weight:600}
-button.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-button.sm{width:auto;padding:.3rem .6rem;font-size:.85rem}
-label{display:block;font-size:.85rem;color:var(--mute);margin:.7rem 0 .2rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.1rem;margin-bottom:1rem}
-.verdict{font-size:2.2rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:.1rem 0}
-.bar{height:.8rem;border-radius:1rem;background:linear-gradient(90deg,var(--ok),var(--mid) 50%,var(--hi));position:relative;margin:.8rem 0 .3rem}
-.bar i{position:absolute;top:-.3rem;width:.35rem;height:1.4rem;background:var(--ink);border-radius:.2rem;border:2px solid var(--card);transform:translateX(-50%)}
-.mute{color:var(--mute);font-size:.88rem}
-ul{margin:.4rem 0 0;padding:0;list-style:none}
-li{padding:.55rem 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:.6rem;align-items:center}
-li:first-child{border-top:0}
-.tag{font-size:.8rem;font-weight:700;border-radius:.4rem;padding:.1rem .4rem;color:#fff}
-.closed{background:var(--hi)}.open{background:var(--ok)}
-.err{background:#fde8e6;color:#7a1f18;border-radius:.6rem;padding:.6rem .8rem;font-size:.88rem;margin-bottom:1rem}
-#meteo{min-height:13rem}#statut{min-height:3.4rem}.busy{opacity:.5;transition:opacity .2s}
-footer{font-size:.82rem;color:var(--mute)}
-footer a{color:inherit}
-:focus-visible{outline:3px solid var(--mid);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+.top{background:var(--card);border-bottom:1px solid var(--line);border-top:4px solid var(--logo);padding-top:env(safe-area-inset-top)}
+.in{max-width:1200px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:.75rem}
+.top img{border-radius:9px}.top b{font-size:1.3rem;letter-spacing:-.01em}
+.sub{margin-left:auto;color:var(--mute);font-size:.9rem}
+@media(max-width:560px){.sub{display:none}}
+.alert{border-left:4px solid var(--hi);background:var(--card);padding:.6rem 1rem;font-size:.9rem;width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:1.25rem;display:grid;gap:1.25rem;align-items:start;grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c"}
+@media(min-width:760px){.wrap{grid-template-columns:1fr 1fr;grid-template-areas:"a b" "c b"}}
+@media(min-width:1100px){.wrap{grid-template-columns:340px minmax(0,1fr) 340px;grid-template-areas:"a b c"}}
+.ga{grid-area:a}.gb{grid-area:b}.gc{grid-area:c}
+.col{display:grid;gap:1.25rem;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;min-width:0}
+.panel>h2{margin:0;padding:.7rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line)}
+.pad{padding:1rem}.mute{color:var(--mute);font-size:.92rem;margin:0}
+label{display:block;font-size:.85rem;font-weight:600;margin:.9rem 0 .25rem}
+input{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--ctl);border-radius:3px;padding:.6rem .7rem}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--logo);outline-offset:1px}
+.seg{display:flex}
+.seg button{flex:1;font-weight:600;padding:.55rem;background:var(--card);border:1px solid var(--ctl);cursor:pointer}
+.seg button+button{border-left:0}
+.seg button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.list{list-style:none;margin:0;padding:0;max-height:26rem;overflow:auto}
+.hint{padding:.9rem 1rem;color:var(--mute);font-size:.9rem}
+.row{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;padding:.65rem 1rem;cursor:pointer}
+.row:hover,.row.on{background:var(--bg)}.row.on{border-left-color:var(--brand)}
+.row b{display:block;font-weight:600}.row span{color:var(--mute);font-size:.85rem}
+.frow{display:flex;border-bottom:1px solid var(--line)}.frow .row{border-bottom:0;flex:1}
+.x{background:none;border:0;color:var(--mute);font-size:.8rem;text-decoration:underline;padding:0 1rem;cursor:pointer}
+.name{margin:0;font-size:1.3rem;line-height:1.25}.meta{margin:.3rem 0 1rem;color:var(--mute);font-size:.92rem}
+.status{border-left:4px solid var(--ctl);padding:.5rem .8rem;margin-bottom:1rem;background:var(--bg)}
+.status b{display:block;font-size:1.1rem}.status span{font-size:.9rem;color:var(--mute)}
+.status.ok{border-color:var(--ok)}.status.ok b{color:var(--ok)}.status.hi{border-color:var(--hi)}.status.hi b{color:var(--hi)}
+.btn{font-weight:600;padding:.65rem 1.1rem;border-radius:3px;border:1px solid var(--brand);background:var(--brand);color:var(--on);cursor:pointer}
+.btn:hover{background:var(--brand-d);border-color:var(--brand-d)}
+.btn.ghost{background:var(--card);color:var(--brand)}.btn.ghost:hover{background:var(--bg)}
+@media(max-width:560px){.pad .btn{width:100%}}
+#mbody{min-height:12rem}.busy{opacity:.5;transition:opacity .2s}
+.verdict{font-size:1.25rem;font-weight:700}.verdict small{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:.4rem}
+.verdict.ok{color:var(--ok)}.verdict.mid{color:var(--mid)}.verdict.hi{color:var(--hi)}
+.meter{position:relative;display:flex;gap:2px;height:8px;margin:.7rem 0 1rem}.meter span{flex:1}
+.meter span:nth-child(1){background:var(--ok)}.meter span:nth-child(2){background:var(--mid)}.meter span:nth-child(3){background:var(--hi)}
+.meter i{position:absolute;top:-4px;width:3px;height:16px;background:var(--ink);transform:translateX(-50%)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.stats div{padding:.6rem .7rem}.stats div+div{border-left:1px solid var(--line)}
+.stats small{display:block;color:var(--mute);font-size:.78rem}.stats b{font-size:1.1rem}
+.why{margin:.9rem 0 0;padding-left:1.1rem;color:var(--mute);font-size:.92rem}.note{margin:.9rem 0 0;font-size:.8rem;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:.55rem 0}details:last-child{border-bottom:0}summary{cursor:pointer}
+details ul{margin:.5rem 0 0 1.1rem;padding:0;font-size:.9rem;color:var(--mute);max-height:14rem;overflow:auto}
+footer{max-width:1200px;margin:0 auto;padding:1rem 1.25rem 2rem;font-size:.85rem;color:var(--mute)}footer a{color:inherit}
 </style>
 </head>
 <body>
-<main>
-<header><img src="icon-192.png" alt=""><h1>Congécole</h1></header>
-<div class="err" id="err" hidden></div>
+<header class="top"><div class="in"><img src="img/icon-192.png" alt="" width="40" height="40"><b>Congécole</b><span class="sub">Fermetures d’écoles au Québec</span></div></header>
+<div class="in" id="errbox" hidden><div class="alert" id="err" role="alert"></div></div>
 
-<section class="card">
-  <h2>Trouver mon école</h2>
-  <label for="niv">Niveau</label>
-  <select id="niv"><option value="prim">Primaire</option><option value="sec">Secondaire</option></select>
-  <label for="rech">Rechercher (nom ou ville)</label><input id="rech" type="search" placeholder="Ex. : Québec">
-  <label for="eco">École</label><select id="eco"></select>
-  <div id="statut" class="mute" style="margin:.8rem 0"></div>
-  <button class="primary" id="suivre">Me notifier</button>
-</section>
+<div class="wrap">
+  <section class="panel ga">
+    <h2>Trouver une école</h2>
+    <div class="pad">
+      <div class="seg" role="group" aria-label="Niveau"><button id="n-prim" aria-pressed="true">Primaire</button><button id="n-sec" aria-pressed="false">Secondaire</button></div>
+      <label for="rech">Nom de l’école ou ville</label>
+      <input id="rech" type="search" placeholder="Ex. : Neuville" autocomplete="off">
+    </div>
+    <ul class="list" id="res" style="border-top:1px solid var(--line)"></ul>
+  </section>
 
-<section class="card"><h2>Écoles suivies</h2><ul id="suivies"></ul>
-  <button class="sm" id="testnotif" style="margin-top:.6rem">Tester les notifications</button></section>
+  <div class="col gb" id="b">
+    <section class="panel"><h2>École sélectionnée</h2><div class="pad" id="detail"><p class="mute">Recherchez une école pour voir son statut et les prévisions.</p></div></section>
+    <section class="panel" id="meteo" hidden><h2 id="mtitle">Prévisions</h2><div class="pad" id="mbody"></div></section>
+  </div>
 
-<section class="card">
-  <button id="voir">Voir les écoles fermées</button>
-  <div id="fermees" style="margin-top:.6rem"></div>
-</section>
+  <div class="col gc">
+    <section class="panel"><h2>Mes écoles</h2><ul class="list" id="suivies"></ul>
+      <div class="pad" style="border-top:1px solid var(--line)"><button class="btn ghost" id="testnotif">Tester les notifications</button></div></section>
+    <section class="panel"><h2>Fermetures annoncées</h2><div class="pad" id="fermees"></div></section>
+  </div>
+</div>
+<footer>© Congécole, 2026<span id="srcs"></span></footer>
 
-<section class="card" id="meteo">Chargement de la météo…</section>
-
-<footer>
-  <div id="srcbox" hidden><h2>Sources des fermetures</h2><ul id="sources"></ul></div>
-  <p>© Congécole, 2026</p>
-</footer>
-</main>
 <script>
-
-  const CONFIG={closuresUrl:""};
-
 const DQ="https://www.donneesquebec.ca/recherche/dataset/2d3b5cf8-b347-49c7-ad3b-bd6a9c15e443/resource/";
 const FILES={"data/public.csv":DQ+"fbcb0e03-1f1a-4467-a6f8-2c275dc0056d/download","data/prive.csv":DQ+"83aae1b5-87b5-4e3d-9074-c0d4778fe812/download","data/gouv.csv":DQ+"881849c6-9cde-46e5-a3b4-ea131e603962/download"};
+const KEY="cg.schools.v2";
 const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let SCHOOLS=new Map(),CLOSURES=[],INFO=null,FAILS=[];
+let ALL=[],BY=new Map(),CLOSURES=[],INFO=null,FEED=false,FAILS=[],SEL=null,LVL=store.get("niv","prim"),lastMeteo=null,mseq=0;
 
+/* ---------- données ---------- */
 async function getText(p){
   let last="";
   for(const u of [p,FILES[p]]){
@@ -112,112 +136,135 @@ function parseCSV(t){
 const num=v=>parseFloat(String(v||"").replace(",","."));
 const yes=v=>!!v&&!/^(0|n|non|false|no|null)$/i.test(v);
 const flat=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/centre de services scolaire|commission scolaire|\bcss\b|\bcs\b/g," ").replace(/[^a-z0-9]+/g," ").trim();
+const byName=(a,b)=>(a.city||"").localeCompare(b.city||"","fr")||a.name.localeCompare(b.name,"fr");
 
+function index(rows){
+  ALL=rows.map(r=>{const s={id:r[0],name:r[1],city:r[2],cs:r[3],csCode:r[4],prim:!!r[5],sec:!!r[6],lat:r[7],lon:r[8]};s.k=flat(s.name+" "+s.city);s.csf=flat(s.cs);return s});
+  BY=new Map(ALL.map(s=>[s.id,s]));
+}
 async function loadSchools(){
-  const jobs=[["data/public.csv","Public"],["data/prive.csv","Privé"],["data/gouv.csv","Gouvernemental"]];
-  const res=await Promise.allSettled(jobs.map(j=>getText(j[0])));
+  const c=store.get(KEY,null);
+  if(c&&c.rows&&c.rows.length>500&&Date.now()-c.t<6048e5)return index(c.rows);
+  const res=await Promise.allSettled(["public","prive","gouv"].map(j=>getText(`data/${j}.csv`)));
+  const rows=[],seen=new Set();
   res.forEach((r,i)=>{
     if(r.status!=="fulfilled"){FAILS.push(r.reason.message);return}
     parseCSV(r.value).forEach(x=>{
-      const id=x.CD_ORGNS;if(!id||SCHOOLS.has(id))return;
+      const id=x.CD_ORGNS;if(!id||seen.has(id))return;
       const prim=yes(x.PRIM)||/primaire/i.test(x.ORDRE_ENS||""),sec=yes(x.SEC)||/secondaire/i.test(x.ORDRE_ENS||"");
-      if(!prim&&!sec)return;
-      SCHOOLS.set(id,{id,name:x.NOM_OFFCL||x.NOM_COURT,city:x.NOM_MUNCP||"",region:x.NOM_REG_ADM||"Autre",
-        cs:x.NOM_ORGNS_RESP||(jobs[i][1]==="Privé"?"École privée":jobs[i][1]),csCode:x.CD_ORGNS_RESP||"",prim,sec,lat:num(x.COORD_Y_LL84),lon:num(x.COORD_X_LL84)});
+      if(!prim&&!sec)return;seen.add(id);
+      rows.push([id,x.NOM_OFFCL||x.NOM_COURT,x.NOM_MUNCP||"",x.NOM_ORGNS_RESP||(i===1?"École privée":"Établissement gouvernemental"),x.CD_ORGNS_RESP||"",+prim,+sec,num(x.COORD_Y_LL84),num(x.COORD_X_LL84)]);
     });
   });
-  if(!SCHOOLS.size)throw new Error(FAILS.join(" | ")||"Aucune école reconnue.");
+  if(!rows.length)throw new Error(FAILS.join(" | ")||"Aucune école reconnue.");
+  if(!FAILS.length)store.set(KEY,{t:Date.now(),rows});
+  index(rows);
 }
 async function loadClosures(){
-  if(!CONFIG.closuresUrl)return;
-  try{const j=await (await fetch(CONFIG.closuresUrl,{cache:"no-store"})).json();CLOSURES=j.closures||[];INFO=j}catch(e){}
+  try{const r=await fetch("fermetures.json",{cache:"no-store"});if(!r.ok)return;
+    INFO=await r.json();CLOSURES=INFO.closures||[];FEED=!!(INFO.sources&&INFO.sources.length)}catch(e){}
 }
 const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Toronto"});
 function closure(id){
-  const s=SCHOOLS.get(id);if(!s)return null;
-  return CLOSURES.find(c=>(c.date||today())>=today()&&(String(c.schoolId||"")===id||(c.cs&&(String(c.cs)===s.csCode||(flat(c.cs)&&flat(c.cs)===flat(s.cs))))))||null;
+  const s=BY.get(id);if(!s)return null;const t=today();
+  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(c.cs&&(String(c.cs)===s.csCode||(s.csf&&flat(c.cs)===s.csf)))))||null;
 }
-const byName=(a,b)=>(a.city||"").localeCompare(b.city||"","fr")||a.name.localeCompare(b.name,"fr");
+const dateLabel=c=>c.date&&c.date!==today()?"le "+c.date:"aujourd’hui";
 
-function fillRegions(){
-  const s=$("#reg");s.innerHTML="";
-  [...new Set([...SCHOOLS.values()].map(x=>x.region))].sort((a,b)=>a.localeCompare(b,"fr")).forEach(r=>s.add(new Option(r,r)));
-  const saved=store.get("reg",null);if(saved&&[...s.options].some(o=>o.value===saved))s.value=saved;
-  $("#niv").value=store.get("niv","prim");
+/* ---------- recherche ---------- */
+function setLvl(l){
+  LVL=l;store.set("niv",l);
+  $("#n-prim").setAttribute("aria-pressed",l==="prim");$("#n-sec").setAttribute("aria-pressed",l==="sec");search();
 }
-function fillSchools(sel){
-  const lvl=$("#niv").value,reg=$("#reg").value,q=flat($("#rech").value);
+function search(){
+  const q=flat($("#rech").value),ul=$("#res");
+  if(q.length<2){ul.innerHTML='<li class="hint">Tapez au moins 2 lettres du nom de l’école ou de la ville.</li>';return}
+  const t=q.split(" ");
+  const m=ALL.filter(s=>s[LVL]&&t.every(w=>s.k.includes(w)));
+  m.sort((a,b)=>(b.k.startsWith(t[0])-a.k.startsWith(t[0]))||byName(a,b));
+  if(!m.length){ul.innerHTML='<li class="hint">Aucune école trouvée. Essayez l’autre niveau ou un autre mot.</li>';return}
+  ul.innerHTML=m.slice(0,40).map(s=>`<li><button class="row${s.id===SEL?" on":""}" data-id="${esc(s.id)}"><b>${esc(s.name)}</b><span>${esc(s.city)}</span></button></li>`).join("")+
+    (m.length>40?`<li class="hint">${m.length-40} autres résultats : précisez votre recherche.</li>`:"");
+}
 
-  const l=[...SCHOOLS.values()].filter(s=>s[lvl]&&(q?flat(s.name+" "+s.city+" "+s.region).includes(q):s.region===reg)).sort(byName).slice(0,500);
-  const e=$("#eco");e.innerHTML="";
-  l.forEach(s=>e.add(new Option(q?`${s.name} (${s.city}, ${s.region})`:`${s.name} (${s.city})`,s.id)));
-  const saved=typeof sel==="string"?sel:store.get("eco",null);
-  if(saved&&l.some(s=>s.id===saved))e.value=saved;
-  if(!q)store.set("reg",reg);store.set("niv",lvl);refreshSchool();
-}
-function openSchool(id){
-  const s=SCHOOLS.get(id);if(!s)return;
-  $("#rech").value="";
-  if(!s[$("#niv").value])$("#niv").value=s.prim?"prim":"sec";
-  $("#reg").value=s.region;
-  fillSchools(id);
-  window.scrollTo({top:0,behavior:"smooth"});
+/* ---------- école sélectionnée ---------- */
+function statusOf(s){
+  if(!FEED)return{cls:"na",t:"Statut inconnu",d:"Aucune source d’annonces de fermeture n’est connectée pour le moment."};
+  const c=closure(s.id);
+  return c?{cls:"hi",t:"Fermée",d:`${dateLabel(c)}${c.time?" · annoncée à "+c.time:""}${c.source?" · "+c.source:""}`}:{cls:"ok",t:"Ouverte",d:"Aucune fermeture annoncée."};
 }
 const followed=()=>store.get("follow",[]);
-function refreshSchool(){
-  const id=$("#eco").value,s=SCHOOLS.get(id);store.set("eco",id);
-  if(!s){$("#statut").textContent="Aucune école dans cette sélection.";$("#suivre").disabled=true;return}
-  $("#suivre").disabled=false;
-  const c=closure(id);
-  $("#statut").innerHTML=`<span class="mute">${s.cs}</span><br>`+(!CONFIG.closuresUrl?"Annonces de fermeture : pas encore de source connectée.":
-    c?`<span class="tag closed">Fermée</span> ${c.date&&c.date!==today()?c.date:"aujourd’hui"}${c.time?" · annoncée à "+c.time:""}${c.source?" · source : "+c.source:""}`:`<span class="tag open">Ouverte</span> aucune fermeture annoncée`);
-  $("#suivre").textContent=followed().some(x=>x.id===id)?"Ne plus suivre":"Me notifier";
+function renderDetail(){
+  const s=BY.get(SEL),d=$("#detail");
+  if(!s){d.innerHTML='<p class="mute">Recherchez une école pour voir son statut et les prévisions.</p>';$("#meteo").hidden=true;return}
+  const st=statusOf(s),f=followed().some(x=>x.id===s.id);
+  d.innerHTML=`<h3 class="name">${esc(s.name)}</h3><p class="meta">${esc(s.city)} · ${esc(s.cs)} · ${[s.prim&&"Primaire",s.sec&&"Secondaire"].filter(Boolean).join(" et ")}</p>
+  <div class="status ${st.cls}"><b>${st.t}</b><span>${esc(st.d)}</span></div>
+  <button class="btn${f?" ghost":""}" id="suivre">${f?"Ne plus suivre":"Me notifier"}</button>`;
+  $("#suivre").onclick=toggleFollow;
+}
+function pick(id,scroll){
+  const s=BY.get(id);if(!s)return;
+  SEL=id;store.set("sel",id);
+  if(!s[LVL])setLvl(s.prim?"prim":"sec");
+  renderDetail();renderFollowed();
+  document.querySelectorAll("#res .row").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   if(id!==lastMeteo){lastMeteo=id;meteo(s)}
+  if(scroll&&innerWidth<760)$("#b").scrollIntoView({behavior:"smooth"});
 }
 async function toggleFollow(){
-  const id=$("#eco").value,s=SCHOOLS.get(id);let f=followed();
-  if(f.some(x=>x.id===id))f=f.filter(x=>x.id!==id);
-  else{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();f.push({id,name:s.name,city:s.city})}
-  store.set("follow",f);refreshSchool();renderFollowed();checkNotifs();
+  const s=BY.get(SEL);if(!s)return;let f=followed();
+  if(f.some(x=>x.id===s.id))f=f.filter(x=>x.id!==s.id);
+  else{if("Notification"in window&&Notification.permission==="default")await Notification.requestPermission();f.push({id:s.id,name:s.name,city:s.city})}
+  store.set("follow",f);renderDetail();renderFollowed();checkNotifs();
 }
 function renderFollowed(){
-  const f=followed(),u=$("#suivies");u.innerHTML="";
-  if(!f.length){u.innerHTML='<li class="mute">Aucune école suivie.</li>';return}
-  f.forEach(s=>{
-    const li=document.createElement("li");
-    const c=closure(s.id);
-    li.innerHTML=`<span class="go" role="button" tabindex="0" style="cursor:pointer;flex:1">${s.name}<br><span class="mute">${s.city}${CONFIG.closuresUrl?" · "+(c?"fermée":"ouverte"):""} · toucher pour voir les infos</span></span>`;
-    const go=li.querySelector(".go");go.onclick=()=>openSchool(s.id);go.onkeydown=e=>{if(e.key==="Enter"||e.key===" ")openSchool(s.id)};
-    const b=document.createElement("button");b.className="sm";b.textContent="Retirer";
-    b.onclick=()=>{store.set("follow",followed().filter(x=>x.id!==s.id));renderFollowed();refreshSchool()};
-    li.appendChild(b);u.appendChild(li)});
+  const f=followed(),u=$("#suivies");
+  if(!f.length){u.innerHTML='<li class="hint">Aucune école suivie.</li>';return}
+  u.innerHTML=f.map(s=>{const c=FEED&&BY.has(s.id)?closure(s.id):null;
+    const st=FEED?` · <span style="color:var(--${c?"hi":"ok"});font-weight:600">${c?"Fermée":"Ouverte"}</span>`:"";
+    return `<li class="frow"><button class="row${s.id===SEL?" on":""}" data-id="${esc(s.id)}"><b>${esc(s.name)}</b><span>${esc(s.city)}${st}</span></button><button class="x" data-rm="${esc(s.id)}" aria-label="Retirer ${esc(s.name)}">Retirer</button></li>`}).join("");
 }
+function renderClosed(){
+  const box=$("#fermees"),t=today();
+  if(!FEED){box.innerHTML='<p class="mute">Aucune source de fermetures n’est connectée pour le moment.</p>';return}
+  const act=CLOSURES.filter(c=>(c.date||t)>=t);
+  if(!act.length){box.innerHTML=`<p class="mute">Aucune fermeture annoncée. Mise à jour : ${esc(INFO.updated||"?")}</p>`;return}
+  box.innerHTML=act.map(c=>{
+    const l=c.schoolId?[BY.get(String(c.schoolId))].filter(Boolean):ALL.filter(s=>String(c.cs)===s.csCode||(s.csf&&flat(c.cs)===s.csf));
+    const title=c.cs||(l[0]&&l[0].name)||"Fermeture";
+    return `<details><summary><b>${esc(title)}</b><br><span class="mute">${dateLabel(c)}${c.source?" · "+esc(c.source):""} · ${l.length} école(s)</span></summary><ul>${l.slice(0,300).map(s=>`<li>${esc(s.name)} (${esc(s.city)})</li>`).join("")}</ul></details>`}).join("")+
+    `<p class="mute" style="margin-top:.7rem">Mise à jour : ${esc(INFO.updated||"?")}</p>`;
+}
+function footerSources(){
+  const S=(INFO&&INFO.sources)||[];if(!S.length)return;
+  $("#srcs").innerHTML=" · Sources des fermetures : "+S.map(s=>`<a href="${esc(s.url||"#")}" target="_blank" rel="noopener">${esc(s.name)}</a>`).join(", ");
+}
+
+/* ---------- notifications ---------- */
 function notify(t,o){
   try{if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(r=>r.showNotification(t,o));return}}catch(e){}
   try{new Notification(t,o)}catch(e){}
 }
 function checkNotifs(){
-  if(!("Notification"in window)||Notification.permission!=="granted")return;
+  if(!("Notification"in window)||Notification.permission!=="granted"||!FEED)return;
   const sent=store.get("sent",{});
-  followed().forEach(s=>{const c=closure(s.id),k=s.id+(c?.date||today());
-    if(c&&!sent[k]){notify("Congécole",{body:`${s.name} (${s.city}) : fermée ${c.date&&c.date!==today()?"le "+c.date:"aujourd’hui"}.`,icon:"icon-192.png"});sent[k]=1}});
+  followed().forEach(s=>{const c=closure(s.id),k=s.id+(c?c.date||today():"");
+    if(c&&!sent[k]){notify("Congécole",{body:`${s.name} (${s.city}) : fermée ${dateLabel(c)}.`,icon:"img/icon-192.png"});sent[k]=1}});
   store.set("sent",sent);
 }
-function showClosed(){
-  const box=$("#fermees");
-  if(!CONFIG.closuresUrl){box.innerHTML='<p class="mute">Les annonces de fermeture ne sont pas encore connectées.</p>';return}
-  const lvl=$("#niv").value,reg=$("#reg").value;
-  const l=[...SCHOOLS.values()].filter(s=>s.region===reg&&s[lvl]).map(s=>({s,c:closure(s.id)})).filter(x=>x.c).sort((a,b)=>byName(a.s,b.s));
-  box.innerHTML=l.length?`<p class="mute">${l.length} école(s) fermée(s) · mise à jour : ${INFO.updated||"?"}</p><ul>`+
-    l.slice(0,300).map(x=>`<li><span>${x.s.name}<br><span class="mute">${x.s.city}</span></span><span class="mute">${x.c.date||"aujourd’hui"}<br>${x.c.source||""}</span></li>`).join("")+"</ul>"
-    :'<p class="mute">Aucune fermeture annoncée pour cette région et ce niveau.</p>';
+async function testNotif(){
+  if(!("Notification"in window))return alert("Notifications non prises en charge ici (sur iPhone, ajoutez d’abord l’app à l’écran d’accueil).");
+  let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();
+  if(p!=="granted")return alert("Notifications refusées : activez-les dans les réglages du téléphone.");
+  notify("Congécole",{body:"Ceci est un test : les notifications fonctionnent.",icon:"img/icon-192.png"});
 }
 
-  function nextWeekday(){
+/* ---------- météo : prochain jour de classe ---------- */
+function nextWeekday(){
   const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date());
   const g=t=>p.find(x=>x.type===t).value,wd=g("weekday");
-  const add=wd==="Fri"?3:wd==="Sat"?2:1;
-  return new Date(Date.UTC(+g("year"),+g("month")-1,+g("day")+add,12));
+  return new Date(Date.UTC(+g("year"),+g("month")-1,+g("day")+(wd==="Fri"?3:wd==="Sat"?2:1),12));
 }
 function score(d){let s=0,w=[];
   if(d.snow>=25){s+=55;w.push(`Très forte neige : ${d.snow.toFixed(0)} cm`)}else if(d.snow>=15){s+=42;w.push(`Forte neige : ${d.snow.toFixed(0)} cm`)}else if(d.snow>=8){s+=22;w.push(`Neige modérée : ${d.snow.toFixed(0)} cm`)}
@@ -225,16 +272,13 @@ function score(d){let s=0,w=[];
   if(d.tmin<=-35){s+=40;w.push(`Froid extrême : ${d.tmin.toFixed(0)} °C ressenti`)}else if(d.tmin<=-30){s+=25;w.push(`Grand froid : ${d.tmin.toFixed(0)} °C ressenti`)}
   if(d.gust>=70){s+=18;w.push(`Rafales de ${d.gust.toFixed(0)} km/h`)}else if(d.gust>=50&&d.snow>=5){s+=10;w.push(`Rafales de ${d.gust.toFixed(0)} km/h avec neige`)}
   if(!w.length)w.push("Aucun phénomène majeur prévu");return{s:Math.min(100,s),w}}
-const lab=s=>s>=70?["Fermeture probable","var(--hi)"]:s>=40?["Fermeture possible","var(--mid)"]:s>=20?["Risque faible","var(--mid)"]:["Risque très faible","var(--ok)"];
-let mseq=0,lastMeteo=null;
+const lab=s=>s>=70?["Fermeture probable","hi"]:s>=40?["Fermeture possible","mid"]:s>=20?["Risque faible","mid"]:["Risque très faible","ok"];
 async function meteo(s){
-  const my=++mseq;
-  let la=s.lat,lo=s.lon;
-  if(!(la>40&&la<64&&lo<-55&&lo>-90)){const g=[...SCHOOLS.values()].filter(x=>x.region===s.region&&x.lat>40&&x.lon<-55);
-    if(g.length){la=g.reduce((a,x)=>a+x.lat,0)/g.length;lo=g.reduce((a,x)=>a+x.lon,0)/g.length}else{la=46.8;lo=-71.2}}
+  const my=++mseq,box=$("#meteo"),body=$("#mbody");box.hidden=false;
+  let la=s.lat,lo=s.lon;if(!(la>40&&la<64&&lo<-55&&lo>-90)){la=46.8;lo=-71.2}
   const t=nextWeekday(),key=t.toISOString().slice(0,10);
   const label=new Intl.DateTimeFormat("fr-CA",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long"}).format(t);
-  const m=$("#meteo");m.classList.add("busy");
+  $("#mtitle").textContent="Prévisions · "+label;body.classList.add("busy");
   try{
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(3)}&longitude=${lo.toFixed(3)}&hourly=apparent_temperature,snowfall,wind_gusts_10m,weather_code&timezone=America%2FToronto&forecast_days=7`);
     if(!r.ok)throw new Error("HTTP "+r.status);
@@ -243,32 +287,35 @@ async function meteo(s){
     H.time.forEach((x,i)=>{const h=+x.slice(11,13);if(x.slice(0,10)!==key||h<5||h>16)return;n++;
       d.snow+=H.snowfall[i]||0;d.tmin=Math.min(d.tmin,H.apparent_temperature[i]);d.gust=Math.max(d.gust,H.wind_gusts_10m[i]);
       if([56,57,66,67].includes(H.weather_code[i]))d.frz=true});
-    if(!n)throw new Error("Pas de données pour "+key);
-    const sc=score(d),[txt,col]=lab(sc.s);
-    $("#meteo").innerHTML=`<h2>Prévisions · ${label} · ${s.city}</h2><div class="verdict" style="color:${col}">${txt}</div>
-    <div class="bar"><i style="left:${Math.max(2,Math.min(98,sc.s))}%"></i></div><div class="mute">Risque estimé : ${sc.s} / 100 · ${d.snow.toFixed(0)} cm · ${d.tmin.toFixed(0)} °C ressenti · rafales ${d.gust.toFixed(0)} km/h (5 h à 16 h)</div>
-    <ul>${sc.w.map(x=>`<li class="mute">${x}</li>`).join("")}</ul>`;
-  }catch(e){lastMeteo=null;if(my===mseq)$("#meteo").textContent="Impossible de charger la météo ("+e.message+").";}finally{if(my===mseq)m.classList.remove("busy")}
-}
-function sources(){
-  const S=(INFO&&INFO.sources)||[];if(!S.length)return;
-  $("#srcbox").hidden=false;
-  $("#sources").innerHTML=S.map(s=>`<li><span><a href="${s.url||"#"}" target="_blank" rel="noopener">${s.name}</a></span></li>`).join("");
+    if(!n)throw new Error("pas de données pour "+key);
+    const sc=score(d),[txt,cls]=lab(sc.s);
+    body.innerHTML=`<div class="verdict ${cls}">${txt}<small>${sc.s} / 100</small></div>
+    <div class="meter"><span></span><span></span><span></span><i style="left:${Math.max(1,Math.min(99,sc.s))}%"></i></div>
+    <div class="stats"><div><small>Neige</small><b>${d.snow.toFixed(0)} cm</b></div><div><small>Ressenti min.</small><b>${d.tmin.toFixed(0)} °C</b></div><div><small>Rafales max.</small><b>${d.gust.toFixed(0)} km/h</b></div></div>
+    <ul class="why">${sc.w.map(x=>`<li>${x}</li>`).join("")}</ul>
+    <p class="note">Estimation automatique à partir de la météo de 5 h à 16 h à ${esc(s.city)}. Ce n’est pas une annonce officielle.</p>`;
+  }catch(e){lastMeteo=null;if(my===mseq)body.textContent="Impossible de charger la météo ("+e.message+").";}
+  finally{if(my===mseq)body.classList.remove("busy")}
 }
 
+/* ---------- démarrage ---------- */
+function showErr(m){$("#errbox").hidden=false;$("#err").textContent=m}
 (async()=>{
   if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  $("#n-prim").onclick=()=>setLvl("prim");$("#n-sec").onclick=()=>setLvl("sec");
+  let tm;$("#rech").oninput=()=>{clearTimeout(tm);tm=setTimeout(search,200)};
+  $("#res").onclick=e=>{const b=e.target.closest("button[data-id]");if(b)pick(b.dataset.id,true)};
+  $("#suivies").onclick=e=>{
+    const x=e.target.closest("button[data-rm]");
+    if(x){store.set("follow",followed().filter(s=>s.id!==x.dataset.rm));renderFollowed();renderDetail();return}
+    const b=e.target.closest("button[data-id]");if(b)pick(b.dataset.id,true)};
+  $("#testnotif").onclick=testNotif;
   try{await Promise.all([loadSchools(),loadClosures()])}
-  catch(e){$("#err").hidden=false;$("#err").textContent="Impossible de charger la liste des écoles. Les fichiers data/public.csv, data/prive.csv et data/gouv.csv doivent se trouver à côté de index.html. Détail : "+e.message;$("#reg").innerHTML="";$("#meteo").textContent="";return}
-  if(FAILS.length){$("#err").hidden=false;$("#err").textContent="Liste incomplète, fichier non chargé : "+FAILS.join(" | ")}
-  fillRegions();fillSchools();renderFollowed();sources();checkNotifs();
-  $("#reg").onchange=()=>{$("#rech").value="";fillSchools()};$("#niv").onchange=()=>fillSchools();let tm;$("#rech").oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>fillSchools(),250)};$("#eco").onchange=refreshSchool;
-  $("#testnotif").onclick=async()=>{
-    if(!("Notification"in window))return alert("Notifications non prises en charge ici (sur iPhone, ajoutez d’abord l’app à l’écran d’accueil).");
-    let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();
-    if(p!=="granted")return alert("Notifications refusées : activez-les dans les réglages du téléphone.");
-    notify("Congécole",{body:"Ceci est un test : les notifications fonctionnent.",icon:"icon-192.png"})};
-  $("#suivre").onclick=toggleFollow;$("#voir").onclick=showClosed;
+  catch(e){showErr("Impossible de charger la liste des écoles. Les fichiers data/public.csv, data/prive.csv et data/gouv.csv doivent se trouver à côté de index.html. Détail : "+e.message);renderFollowed();return}
+  if(FAILS.length)showErr("Liste incomplète, fichier non chargé : "+FAILS.join(" | "));
+  setLvl(LVL);renderFollowed();renderClosed();footerSources();
+  const sel=store.get("sel",null);if(sel&&BY.has(sel))pick(sel);
+  checkNotifs();
 })();
 </script>
 </body>
