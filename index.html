@@ -165,9 +165,10 @@ async function loadClosures(){
     INFO=await r.json();CLOSURES=INFO.closures||[];FEED=!!(INFO.sources&&INFO.sources.length)}catch(e){}
 }
 const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Toronto"});
+function sameCS(c,s){const f=flat(c.cs);return String(c.cs)===s.csCode||(f.length>3&&!!s.csf&&(s.csf===f||s.csf.includes(f)||f.includes(s.csf)))}
 function closure(id){
   const s=BY.get(id);if(!s)return null;const t=today();
-  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(c.cs&&(String(c.cs)===s.csCode||(s.csf&&flat(c.cs)===s.csf)))))||null;
+  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(c.cs&&sameCS(c,s))))||null;
 }
 const dateLabel=c=>c.date&&c.date!==today()?"le "+c.date:"aujourd’hui";
 
@@ -191,7 +192,7 @@ function search(){
 function statusOf(s){
   if(!FEED)return{cls:"na",t:"Statut inconnu",d:"Aucune source d’annonces de fermeture n’est connectée pour le moment."};
   const c=closure(s.id);
-  return c?{cls:"hi",t:"Fermée",d:`${dateLabel(c)}${c.time?" · annoncée à "+c.time:""}${c.source?" · "+c.source:""}`}:{cls:"ok",t:"Ouverte",d:"Aucune fermeture annoncée."};
+  return c?{cls:"hi",t:"Fermée",d:`${dateLabel(c)}${c.time?" · détectée à "+c.time:""}${c.source?" · "+c.source:""}`,n:c.note,u:/^https?:/.test(c.url||"")?c.url:""}:{cls:"ok",t:"Ouverte",d:"Aucune fermeture annoncée."};
 }
 const followed=()=>store.get("follow",[]);
 function renderDetail(){
@@ -199,7 +200,7 @@ function renderDetail(){
   if(!s){d.innerHTML='<p class="mute">Recherchez une école pour voir son statut et les prévisions.</p>';$("#meteo").hidden=true;return}
   const st=statusOf(s),f=followed().some(x=>x.id===s.id);
   d.innerHTML=`<h3 class="name">${esc(s.name)}</h3><p class="meta">${esc(s.city)} · ${esc(s.cs)} · ${[s.prim&&"Primaire",s.sec&&"Secondaire"].filter(Boolean).join(" et ")}</p>
-  <div class="status ${st.cls}"><b>${st.t}</b><span>${esc(st.d)}</span></div>
+  <div class="status ${st.cls}"><b>${st.t}</b><span>${esc(st.d)}</span>${st.n?`<span style="display:block;margin-top:.3rem;color:var(--ink)">${esc(st.n)}</span>`:""}${st.u?`<a href="${esc(st.u)}" target="_blank" rel="noopener" style="font-size:.9rem">Voir l’avis officiel</a>`:""}</div>
   <button class="btn${f?" ghost":""}" id="suivre">${f?"Ne plus suivre":"Me notifier"}</button>`;
   $("#suivre").onclick=toggleFollow;
 }
@@ -229,12 +230,11 @@ function renderClosed(){
   const box=$("#fermees"),t=today();
   if(!FEED){box.innerHTML='<p class="mute">Aucune source de fermetures n’est connectée pour le moment.</p>';return}
   const act=CLOSURES.filter(c=>(c.date||t)>=t);
-  if(!act.length){box.innerHTML=`<p class="mute">Aucune fermeture annoncée. Mise à jour : ${esc(INFO.updated||"?")}</p>`;return}
+  if(!act.length){box.innerHTML=`<p class="mute">Aucune fermeture annoncée.</p>`;return}
   box.innerHTML=act.map(c=>{
-    const l=c.schoolId?[BY.get(String(c.schoolId))].filter(Boolean):ALL.filter(s=>String(c.cs)===s.csCode||(s.csf&&flat(c.cs)===s.csf));
+    const l=c.schoolId?[BY.get(String(c.schoolId))].filter(Boolean):ALL.filter(s=>sameCS(c,s));
     const title=c.cs||(l[0]&&l[0].name)||"Fermeture";
-    return `<details><summary><b>${esc(title)}</b><br><span class="mute">${dateLabel(c)}${c.source?" · "+esc(c.source):""} · ${l.length} école(s)</span></summary><ul>${l.slice(0,300).map(s=>`<li>${esc(s.name)} (${esc(s.city)})</li>`).join("")}</ul></details>`}).join("")+
-    `<p class="mute" style="margin-top:.7rem">Mise à jour : ${esc(INFO.updated||"?")}</p>`;
+    return `<details><summary><b>${esc(title)}</b><br><span class="mute">${dateLabel(c)}${c.source?" · "+esc(c.source):""} · ${l.length} école(s)</span></summary><ul>${l.slice(0,300).map(s=>`<li>${esc(s.name)} (${esc(s.city)})</li>`).join("")}</ul></details>`}).join("");
 }
 function footerSources(){
   const S=(INFO&&INFO.sources)||[];if(!S.length)return;
