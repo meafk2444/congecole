@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#19acd3">
-<title>congécole</title>
+<title>Congécole</title>
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="shortcut icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="congécole">
+<meta name="apple-mobile-web-app-title" content="Congécole">
 <style>
 :root{--bg:#eef3f7;--card:#fff;--ink:#19acd3;--mute:#5b6b82;--line:#d5dee8;--ok:#2e8b57;--mid:#d98e04;--hi:#c8372d}
 @media (prefers-color-scheme:dark){:root{--bg:#0d1526;--card:#16213a;--ink:#eaf0f8;--mute:#9fb0c7;--line:#2a3a58}}
@@ -46,22 +46,21 @@ footer a{color:inherit}
 </head>
 <body>
 <main>
-<header><img src="icon-192.png" alt=""><h1>congécole</h1></header>
+<header><img src="icon-192.png" alt=""><h1>Congécole</h1></header>
 <div class="err" id="err" hidden></div>
 
 <section class="card">
-  <h2>Mon école</h2>
-  <label for="reg">Région</label><select id="reg"><option>Chargement des écoles…</option></select>
+  <h2>Trouver mon école</h2>
   <label for="niv">Niveau</label>
   <select id="niv"><option value="prim">Primaire</option><option value="sec">Secondaire</option></select>
-  <label for="rech">Rechercher (nom ou ville)</label><input id="rech" type="search" placeholder="Ex. : Neuville">
+  <label for="rech">Rechercher (nom ou ville)</label><input id="rech" type="search" placeholder="Ex. : Québec">
   <label for="eco">École</label><select id="eco"></select>
   <div id="statut" class="mute" style="margin:.8rem 0"></div>
-  <button class="primary" id="suivre">Activer les notifications pour cette école</button>
+  <button class="primary" id="suivre">Me notifier</button>
 </section>
 
 <section class="card"><h2>Écoles suivies</h2><ul id="suivies"></ul>
-  <button class="sm" id="testnotif" style="margin-top:.6rem">Tester une notification</button></section>
+  <button class="sm" id="testnotif" style="margin-top:.6rem">Tester les notifications</button></section>
 
 <section class="card">
   <button id="voir">Voir les écoles fermées</button>
@@ -72,12 +71,12 @@ footer a{color:inherit}
 
 <footer>
   <div id="srcbox" hidden><h2>Sources des fermetures</h2><ul id="sources"></ul></div>
-  <p>Estimation indicative, pas une annonce officielle. Fiez-vous toujours à l’avis de votre centre de services scolaire.</p>
+  <p>© Congécole, 2026</p>
 </footer>
 </main>
 <script>
-/* Adresse du fichier fermetures.json produit par GitHub Actions (voir le guide). Laisser vide tant que ce n'est pas configuré. */
-const CONFIG={closuresUrl:""};
+
+  const CONFIG={closuresUrl:""};
 
 const DQ="https://www.donneesquebec.ca/recherche/dataset/2d3b5cf8-b347-49c7-ad3b-bd6a9c15e443/resource/";
 const FILES={"data/public.csv":DQ+"fbcb0e03-1f1a-4467-a6f8-2c275dc0056d/download","data/prive.csv":DQ+"83aae1b5-87b5-4e3d-9074-c0d4778fe812/download","data/gouv.csv":DQ+"881849c6-9cde-46e5-a3b4-ea131e603962/download"};
@@ -148,7 +147,7 @@ function fillRegions(){
 }
 function fillSchools(sel){
   const lvl=$("#niv").value,reg=$("#reg").value,q=flat($("#rech").value);
-  /* Avec une recherche : toute la province. Sans recherche : la région choisie. */
+
   const l=[...SCHOOLS.values()].filter(s=>s[lvl]&&(q?flat(s.name+" "+s.city+" "+s.region).includes(q):s.region===reg)).sort(byName).slice(0,500);
   const e=$("#eco");e.innerHTML="";
   l.forEach(s=>e.add(new Option(q?`${s.name} (${s.city}, ${s.region})`:`${s.name} (${s.city})`,s.id)));
@@ -172,7 +171,7 @@ function refreshSchool(){
   const c=closure(id);
   $("#statut").innerHTML=`<span class="mute">${s.cs}</span><br>`+(!CONFIG.closuresUrl?"Annonces de fermeture : pas encore de source connectée.":
     c?`<span class="tag closed">Fermée</span> ${c.date&&c.date!==today()?c.date:"aujourd’hui"}${c.time?" · annoncée à "+c.time:""}${c.source?" · source : "+c.source:""}`:`<span class="tag open">Ouverte</span> aucune fermeture annoncée`);
-  $("#suivre").textContent=followed().some(x=>x.id===id)?"Ne plus suivre cette école":"Activer les notifications pour cette école";
+  $("#suivre").textContent=followed().some(x=>x.id===id)?"Ne plus suivre":"Me notifier";
   if(id!==lastMeteo){lastMeteo=id;meteo(s)}
 }
 async function toggleFollow(){
@@ -183,7 +182,7 @@ async function toggleFollow(){
 }
 function renderFollowed(){
   const f=followed(),u=$("#suivies");u.innerHTML="";
-  if(!f.length){u.innerHTML='<li class="mute">Aucune école suivie. Vous pouvez en suivre plusieurs, une à la fois.</li>';return}
+  if(!f.length){u.innerHTML='<li class="mute">Aucune école suivie.</li>';return}
   f.forEach(s=>{
     const li=document.createElement("li");
     const c=closure(s.id);
@@ -201,20 +200,20 @@ function checkNotifs(){
   if(!("Notification"in window)||Notification.permission!=="granted")return;
   const sent=store.get("sent",{});
   followed().forEach(s=>{const c=closure(s.id),k=s.id+(c?.date||today());
-    if(c&&!sent[k]){notify("congécole",{body:`${s.name} (${s.city}) : fermée ${c.date&&c.date!==today()?"le "+c.date:"aujourd’hui"}.`,icon:"icon-192.png"});sent[k]=1}});
+    if(c&&!sent[k]){notify("Congécole",{body:`${s.name} (${s.city}) : fermée ${c.date&&c.date!==today()?"le "+c.date:"aujourd’hui"}.`,icon:"icon-192.png"});sent[k]=1}});
   store.set("sent",sent);
 }
 function showClosed(){
   const box=$("#fermees");
-  if(!CONFIG.closuresUrl){box.innerHTML='<p class="mute">Les annonces de fermeture ne sont pas encore connectées : aucune liste à afficher pour le moment.</p>';return}
+  if(!CONFIG.closuresUrl){box.innerHTML='<p class="mute">Les annonces de fermeture ne sont pas encore connectées.</p>';return}
   const lvl=$("#niv").value,reg=$("#reg").value;
   const l=[...SCHOOLS.values()].filter(s=>s.region===reg&&s[lvl]).map(s=>({s,c:closure(s.id)})).filter(x=>x.c).sort((a,b)=>byName(a.s,b.s));
   box.innerHTML=l.length?`<p class="mute">${l.length} école(s) fermée(s) · mise à jour : ${INFO.updated||"?"}</p><ul>`+
     l.slice(0,300).map(x=>`<li><span>${x.s.name}<br><span class="mute">${x.s.city}</span></span><span class="mute">${x.c.date||"aujourd’hui"}<br>${x.c.source||""}</span></li>`).join("")+"</ul>"
     :'<p class="mute">Aucune fermeture annoncée pour cette région et ce niveau.</p>';
 }
-/* ---------- météo : prochain jour de classe ---------- */
-function nextWeekday(){
+
+  function nextWeekday(){
   const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date());
   const g=t=>p.find(x=>x.type===t).value,wd=g("weekday");
   const add=wd==="Fri"?3:wd==="Sat"?2:1;
@@ -256,7 +255,7 @@ function sources(){
   $("#srcbox").hidden=false;
   $("#sources").innerHTML=S.map(s=>`<li><span><a href="${s.url||"#"}" target="_blank" rel="noopener">${s.name}</a></span></li>`).join("");
 }
-/* ---------- init ---------- */
+
 (async()=>{
   if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
   try{await Promise.all([loadSchools(),loadClosures()])}
@@ -268,7 +267,7 @@ function sources(){
     if(!("Notification"in window))return alert("Notifications non prises en charge ici (sur iPhone, ajoutez d’abord l’app à l’écran d’accueil).");
     let p=Notification.permission;if(p==="default")p=await Notification.requestPermission();
     if(p!=="granted")return alert("Notifications refusées : activez-les dans les réglages du téléphone.");
-    notify("congécole",{body:"Ceci est un test : les notifications fonctionnent.",icon:"icon-192.png"})};
+    notify("Congécole",{body:"Ceci est un test : les notifications fonctionnent.",icon:"icon-192.png"})};
   $("#suivre").onclick=toggleFollow;$("#voir").onclick=showClosed;
 })();
 </script>
