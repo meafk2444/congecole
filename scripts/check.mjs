@@ -46,6 +46,15 @@ for (const s of sources) {
     }
   } catch (e) { console.error("Échec", s.name, e.message); }
 }
+// Notification ntfy (personnelle) pour les nouvelles fermetures seulement
+const topic = process.env.NTFY_TOPIC;
+let old = []; try { old = JSON.parse(fs.readFileSync("fermetures.json","utf8")).closures || []; } catch {}
+const seen = new Set(old.map(c => c.cs + "|" + c.date));
+for (const c of closures) {
+  if (topic && !seen.has(c.cs + "|" + c.date)) {
+    try { await fetch("https://ntfy.sh/" + topic, {method:"POST", headers:{Title:"congecole", Tags:"snowflake"}, body:`${c.cs} : écoles fermées ${c.date===today?"aujourd'hui":"le "+c.date}.`}); } catch (e) { console.error("ntfy", e.message); }
+  }
+}
 // sources affichées dans l'app : toutes celles qui sont surveillées
 const all = sources.map(s=>({name:s.name,url:s.url}));
 fs.writeFileSync("fermetures.json", JSON.stringify({updated:new Intl.DateTimeFormat("fr-CA",{timeZone:TZ,dateStyle:"short",timeStyle:"short"}).format(now),sources:all,closures},null,1));
