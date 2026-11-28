@@ -14,7 +14,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Congécole">
 <style>
-:root{--bg:#12a1c7;--bg2:#4B9AAC;--card:#97CBD0;--ink:#073134;--mute:#184B4F;--line:#11686F;--ctl:#212a33;--logo:#19acd3;--brand:#12a1c7;--brand-d:#0b95ba;--on:#fff;--ok:#239957;--mid:#bf7306;--hi:#c91c12}
+:root{--bg:#12a1c7;--bg2:#5FD7F1;--card:#97CBD0;--ink:#073134;--mute:#184B4F;--line:#11686F;--ctl:#212a33;--logo:#19acd3;--brand:#12a1c7;--brand-d:#0b95ba;--on:#fff;--ok:#239957;--mid:#bf7306;--hi:#c91c12}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17212c;--ink:#e8eef3;--mute:#9aa9b6;--line:#2a3948;--ctl:#5d6f80;--brand:#4cc3e6;--brand-d:#7fd6f0;--on:#08202a;--ok:#4cc38a;--mid:#e0a03a;--hi:#ff7b72}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
@@ -48,12 +48,12 @@ button{font:inherit;color:inherit}
 .frow{display:flex;border-bottom:1px solid var(--line)}.frow .row{border-bottom:0;flex:1}
 .x{background:none;border:0;color:var(--mute);font-size:.8rem;text-decoration:underline;padding:0 1rem;cursor:pointer}
 .name{margin:0;font-size:1.3rem;line-height:1.25}.meta{margin:.3rem 0 1rem;color:var(--mute);font-size:.92rem}
-.status{border-left:4px solid var(--ctl);padding:.5rem .8rem;margin-bottom:1rem;background:var(--bg)}
+.status{border-left:4px solid var(--ctl);padding:.5rem .8rem;margin-bottom:1rem;background:var(--bg2)}
 .status b{display:block;font-size:1.1rem}.status span{font-size:.9rem;color:var(--mute)}
 .status.ok{border-color:var(--ok)}.status.ok b{color:var(--ok)}.status.hi{border-color:var(--hi)}.status.hi b{color:var(--hi)}
 .btn{font-weight:600;padding:.65rem 1.1rem;border-radius:3px;border:1px solid var(--brand);background:var(--brand);color:var(--on);cursor:pointer}
 .btn:hover{background:var(--brand-d);border-color:var(--brand-d)}
-.btn.ghost{background:var(--card);color:var(--brand)}.btn.ghost:hover{background:var(--bg2)}
+.btn.ghost{background:var(--card);color:var(--brand)}.btn.ghost:hover{background:var(--bg)}
 @media(max-width:560px){.pad .btn{width:100%}}
 #mbody{min-height:12rem}.busy{opacity:.5;transition:opacity .2s}
 .verdict{font-size:1.25rem;font-weight:700}.verdict small{font-weight:400;color:var(--mute);font-size:.9rem;margin-left:.4rem}
