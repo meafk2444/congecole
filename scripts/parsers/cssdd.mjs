@@ -18,6 +18,7 @@ const isClosure = t => /ferm/.test(norm(t)) && /(ecole|etablissement|activites)/
 export async function check({ today, nextDay, fetchText, url }) {
   const year = +today.slice(0, 4), want = new Set([today, nextDay]), out = [];
   const html = await fetchText(url), text = strip(html);
+  if ((html.match(/<a\b/g) || []).length < 10) throw new Error("page inattendue (peu de liens) : le site bloque peut-être le robot ou a changé");
 
   // 1) Bannière en haut du site : « 12/03/2026 Alerte tempête Tous nos établissements… sont fermés en ce jeudi 12 mars… »
   const b = /(\d{2})\/(\d{2})\/(\d{4})\s+alerte/i.exec(text);
