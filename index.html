@@ -108,6 +108,14 @@ h2{font-size:clamp(27px,3.2vw,42px);line-height:1.05;margin:2px 0 12px;text-alig
 .disclaimer{font-size:12px;opacity:0.8;margin:14px 0 0;}
 footer{display:flex;justify-content:space-between;padding:10px 12px 16px;color:var(--textsec)}
 footer a{color:inherit}
+.legal-modal {border: none; border-radius:10px;padding:0;max-width:650px;width:90%;max-height:80vh;box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);color: var(--textdark);}
+.legal-modal::backdrop {background: rgba(0, 0, 0, 0.6);backdrop-filter: blur(3px);}
+.legal-header {display: flex;justify-content: space-between;align-items: center;padding: 16px 24px;border-bottom: 1px solid var(--blue5);position: sticky;top: 0;background: var(--blue2);}
+.legal-header h2 {margin: 0;font-size: 1.25rem;}
+.close-btn {background: none;border: none;font-size: 1.75rem;line-height: 1;cursor: pointer;color: var(--textsec);}
+.close-btn:hover {color: var(--textdark)}
+.legal-content {padding: 20px 24px;overflow-y: auto;max-height: calc(80vh - 65px);line-height: 1.6;}
+.legal-content h3 {margin-top: 1.2em;margin-bottom: 0.4em;font-size: 1.05rem;}
 @media(max-width:700px){
  .topbar{padding:9px 12px;gap:9px}.icon{height:43px;width:43px;font-size:28px}.title{font-size:21px}.lastupdate{display:none}.topbar .top-btn{margin-left:auto;padding:10px 12px;font-size:13px}
  main{padding:9px;gap:12px}.first-grid{grid-template-columns:1fr;gap:12px}
@@ -179,9 +187,55 @@ footer a{color:inherit}
     <p class="disclaimer">Les statistiques sont des estimations non-officielles basées sur la météo entre 05h et 16h ainsi que les fermetures précédentes. Ce ne sont donc pas des sources sûres !</p>
   </section>
 </main>
-<footer><span>© Congécole, 2026</span><a href="#" onclick="alert('Mentions légales — page de démonstration');return false">Mentions légales</a></footer>
 
+<footer>
+  <span>© Congécole, 2026</span>
+  <a href="#mentions-legales" id="openLegal">Mentions légales</a>
+</footer>
+
+<dialog id="legalModal" class="legal-modal">
+  <div class="legal-header">
+    <h2>Mentions légales</h2>
+    <button id="closeLegal" class="close-btn" aria-label="Fermer">&times;</button>
+  </div>
+  
+  <div class="legal-content">
+    <h3>1. Éditeur du site</h3>
+    <p>Nom de l'entreprise ou du propriétaire, adresse, numéro d'immatriculation et contact.</p>
+    
+    <h3>2. Hébergement</h3>
+    <p>Nom de l'hébergeur, raison sociale, adresse et numéro de téléphone.</p>
+    
+    <h3>3. Propriété intellectuelle</h3>
+    <p>L'ensemble de ce site relève de la législation sur le droit d'auteur et la propriété intellectuelle.</p>
+    
+    <h3>4. Données personnelles</h3>
+    <p>Informations relatives au traitement des données personnelles et aux droits des utilisateurs.</p>
+  </div>
+</dialog>
+    
 <script>
+const legalModal = document.getElementById('legalModal');
+const openLegal = document.getElementById('openLegal');
+const closeLegal = document.getElementById('closeLegal');
+openLegal.addEventListener('click', (e) => {
+  e.preventDefault();
+  legalModal.showModal();
+});
+closeLegal.addEventListener('click', () => {
+  legalModal.close();
+});
+legalModal.addEventListener('click', (e) => {
+  const rect = legalModal.getBoundingClientRect();
+  const isOutside =
+    e.clientX < rect.left ||
+    e.clientX > rect.right ||
+    e.clientY < rect.top ||
+    e.clientY > rect.bottom;
+  if (isOutside) {
+    legalModal.close();
+  }
+});
 /* congécole – logique de l’app, adaptée au HTML de la maquette (aucun CSS ni mise en page ici).
    Éléments utilisés (id) : schoolSearch results searchBox detail schoolTitle schoolSubtitle followBtn
      statusBar statusText gauge needle gaugeLabel snow feels gusts phenomenon followedSchools followHint closureText
