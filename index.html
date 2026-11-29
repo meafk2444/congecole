@@ -503,7 +503,8 @@ function renderDetail(){
   if(!s){d.hidden=true;return}
   d.hidden=false;
   setText("#schoolTitle",`${s.name}, ${s.city}`);
-  setText("#schoolSubtitle",`${s.cs} · ${dayLabel()}`);
+  const dr=dirFor(s),sub=$("#schoolSubtitle");   // le nom du centre de services mène à son site, sans apparence de lien
+  if(sub)sub.innerHTML=(dr&&/^https?:/.test(dr.site||"")?`<a href="${esc(dr.site)}" target="_blank" rel="noopener" title="Site du centre de services" style="color:inherit;text-decoration:none">${esc(s.cs)}</a>`:esc(s.cs))+` · ${esc(dayLabel())}`;
   const st=statusOf(s);
   $("#statusBar").style.background={ok:"var(--green)",hi:"var(--red)",na:"var(--textsec)"}[st.cls];   // gris : jamais de vert sans données
   const head=st.cls==="ok"?"Aucune fermeture annoncée":st.t;
@@ -537,24 +538,17 @@ function debugHtml(){
   const s=BY.get(SEL);if(s){const z=sourceFor(s);L.push(`École choisie : ${s.name} · centre dans la base = « ${s.cs} » · source = ${z?z.name:"aucune"}`)}
   return "<hr>"+L.map(esc).join("<br>");
 }
-function renderClosed(){
+function renderClosed(){   // n’affiche que les fermetures annoncées
   const box=$("#closureText");if(!box)return;
+  const none="Aucune fermeture n’a été annoncée pour le moment. Pour en être sûr, n’hésitez pas à visiter le site Web de votre centre de services scolaire.";
   if(!FEED){box.innerHTML=esc(feedMsg())+(DEBUG?debugHtml():"");return}
-  const t=today(),act=CLOSURES.filter(c=>(c.date||t)>=t);
-  const lines=INFO.sources.map(src=>{
-    const mine=act.filter(c=>c.key?c.key===src.key:c.source===src.name);
-    const chk=src.okAt?` · vérifié ${ago(src.okAt)}`:" · jamais vérifié";
-    let txt;
-    if(mine.length){
-      const ids=new Set();mine.forEach(c=>ALL.forEach(x=>{if(sourceFor(x)===src&&covers(c,x))ids.add(x.id)}));
-      const n=ids.size,names=mine.flatMap(c=>c.schools||[]).slice(0,4).join(", ");
-      txt=`<b>fermé ${dateLabel(mine[0])}</b> (${n} école${n>1?"s":""}${names?" : "+esc(names)+(mine.flatMap(c=>c.schools||[]).length>4?"…":""):""})`}
-    else if(INFO.active===false)txt="hors période de vérification";
-    else if(!fresh(src))txt="non vérifié récemment";
-    else txt="aucune fermeture annoncée";
-    return `<b>${esc(src.cs||src.name)}</b> : ${txt}${esc(chk)}`;
+  const t=today();
+  const lines=CLOSURES.filter(c=>(c.date||t)>=t).map(c=>{
+    const src=INFO.sources.find(x=>c.key?x.key===c.key:x.name===c.source),sc=c.schools||null;
+    const what=sc?`${sc.length} école${sc.length>1?"s":""} : ${sc.slice(0,5).join(", ")}${sc.length>5?"…":""}`:"toutes les écoles";
+    return `<b>${esc(c.cs||(src&&src.cs)||c.source)}</b> : fermé ${dateLabel(c)} (${esc(what)})`;
   });
-  box.innerHTML=lines.join("<br>")+"<br>Seuls ces centres de services sont vérifiés pour l’instant. Pour les autres, visitez le site Web de votre centre de services scolaire."+(DEBUG?debugHtml():"");
+  box.innerHTML=(lines.length?lines.join("<br>"):esc(none))+(DEBUG?debugHtml():"");
 }
 function renderUpdated(){
   const e=$("#maj")||$(".lastupdate");if(!e)return;
