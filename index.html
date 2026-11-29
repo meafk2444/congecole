@@ -40,6 +40,13 @@ body{
 }
 button,input{font:inherit}
 button{cursor:pointer}
+button {
+  -webkit-user-select: none; 
+  user-select: none;         
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
 button:focus-visible,input:focus-visible{outline:3px solid var(--textlight);outline-offset:3px}
 .top-btn{transition:transform 0.18s,filter 0.18s}
 .top-btn:hover{transform:translateY(-1.5px);filter:brightness(1.03)}
