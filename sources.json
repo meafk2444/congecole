@@ -41,16 +41,14 @@
   "site": "https://www.cssphares.gouv.qc.ca"
  },
  {
-  "enabled": true,
+  "enabled": false,
   "name": "Fleuve-et-des-Lacs – annonces",
   "key": "fleuve_et_des_lacs",
   "cs": "Fleuve-et-des-Lacs",
   "region": "Bas-Saint-Laurent",
   "type": "francophone",
   "url": "https://cssfl.gouv.qc.ca/index.php/info-suspension",
-  "parser": "infosuspension",
-  "experimental": true,
-  "method": "Page Info-suspension",
+  "method": "Page Info-suspension : tableau par école (avant-midi, après-midi, soir) ; format différent des autres, lecteur à écrire",
   "confidence": "Faible",
   "site": "https://cssfl.gouv.qc.ca"
  },
