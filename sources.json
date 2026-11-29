@@ -3,6 +3,7 @@
     "enabled": true,
     "name": "CSS des Découvreurs – Nouvelles",
     "cs": "Centre de services scolaire des Découvreurs",
+    "key": "decouvreurs",
     "parser": "cssdd",
     "url": "https://www.cssdd.gouv.qc.ca/nouvelles/"
   }
