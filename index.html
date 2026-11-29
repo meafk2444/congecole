@@ -237,7 +237,7 @@ function parseCSV(t){
 }
 const num=v=>parseFloat(String(v||"").replace(",","."));
 const yes=v=>!!v&&!/^(0|n|non|false|no|null)$/i.test(v);
-const flat=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/centre de services scolaire|commission scolaire|\bcss\b|\bcs\b/g," ").replace(/[^a-z0-9]+/g," ").trim();
+const flat=s=>String(s||"").replace(/œ/gi,"oe").replace(/æ/gi,"ae").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/centre de services scolaire|commission scolaire|\bcss\b|\bcs\b/g," ").replace(/[^a-z0-9]+/g," ").trim();
 const byName=(a,b)=>(a.city||"").localeCompare(b.city||"","fr")||a.name.localeCompare(b.name,"fr");
 
 function index(rows){
@@ -262,6 +262,14 @@ async function loadSchools(){
   if(!FAILS.length)store.set(KEY,{t:Date.now(),rows});
   index(rows);
 }
+let CENTRES=[];
+const dirFor=s=>CENTRES.find(d=>matchWords(d).some(w=>hasWord(s.csf,w)))||null;
+async function loadCentres(){
+  const rb=rawBase();
+  for(const u of ["data/centres.json",...(rb?[rb+"main/data/centres.json"]:[])]){
+    try{const r=await fetch(u);if(r.ok){CENTRES=await r.json();return}}catch(e){}
+  }
+}
 let STATUS_DIAG=[];
 async function loadClosures(quiet){
   const rb=rawBase();
@@ -282,11 +290,13 @@ async function loadClosures(quiet){
 }
 const feedMsg=()=>"Les statuts de fermeture sont indisponibles pour le moment.";
 const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Toronto"});
-function sameCS(c,s){const f=flat(c.cs);return String(c.cs)===s.csCode||(f.length>3&&!!s.csf&&(s.csf===f||s.csf.includes(f)||f.includes(s.csf)))}
+const hasWord=(h,n)=>!!n&&!!h&&new RegExp("(^| )"+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"( |$)").test(h);
+const matchWords=z=>(z.match||(z.key?[z.key]:[z.cs])).map(flat).filter(Boolean);
+const nameMatch=(n,s)=>{const a=flat(n),b=flat(s.name);return a.length>=4&&(b.includes(a)||a.includes(b))};
+const covers=(c,s)=>Array.isArray(c.schools)?c.schools.some(n=>nameMatch(n,s)):true;   // fermeture d’écoles précises, ou de tout le centre
 function closure(id){
-  const s=BY.get(id);if(!s)return null;const t=today();
-  const src=sourceFor(s);
-  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(c.cs&&sameCS(c,s))||(src&&c.source===src.name)))||null;
+  const s=BY.get(id);if(!s)return null;const t=today(),src=sourceFor(s);
+  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(src&&(c.key?c.key===src.key:c.source===src.name)&&covers(c,s))))||null;
 }
 const ageMin=iso=>iso?Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000)):null;
 function ago(iso){
@@ -305,7 +315,10 @@ const dateLabel=c=>c.date&&c.date!==today()?"le "+c.date:"aujourd’hui";
 function statusOf(s){
   if(!FEED)return{cls:"na",t:"Statut inconnu",d:feedMsg()};
   const src=sourceFor(s);
-  if(!src)return{cls:"na",t:"Pas de données",d:`Congécole ne surveille pas encore les annonces de ce centre de services (${s.cs}) : impossible de dire si l’école est ouverte ou fermée.`};
+  if(!src){
+    const dr=dirFor(s),how=dr&&dr.method&&!/non confirm/i.test(dr.method)?` Comment ce centre annonce ses fermetures : ${dr.method}.`:"";
+    return{cls:"na",t:"Pas de données",d:`Congécole ne surveille pas encore les annonces de ce centre de services (${s.cs}).${how}`,u:dr&&/^https?:/.test(dr.site||"")?dr.site:"",ul:"Site du centre de services"};
+  }
   const chk=src.okAt?`Dernière vérification : ${when(src.okAt)}.`:"Jamais vérifié.";
   const c=closure(s.id);
   if(c)return{cls:"hi",t:"Fermée",d:`${dateLabel(c)}${c.time?" · détectée à "+c.time:""}${c.source?" · "+c.source:""} · ${chk}`,n:c.note,u:/^https?:/.test(c.url||"")?c.url:""};
@@ -314,7 +327,7 @@ function statusOf(s){
   return{cls:"ok",t:"Ouverte",d:`Aucune fermeture annoncée. ${chk}${src.ok===false?" La dernière tentative de vérification a échoué.":""}`};
 }
 const followed=()=>store.get("follow",[]);
-const sourceMatch=(z,s)=>!!((z.cs&&sameCS({cs:z.cs},s))||(z.key&&s.csf&&s.csf.includes(flat(z.key))));
+const sourceMatch=(z,s)=>matchWords(z).some(w=>hasWord(s.csf,w));
 const sourceFor=s=>((INFO&&INFO.sources)||[]).find(z=>sourceMatch(z,s))||null;
 function pushKeyFor(s){const x=sourceFor(s);return x&&x.key?x.key:null}
 function initPush(){
@@ -419,7 +432,7 @@ function renderDetail(){
   $("#statusBar").style.background={ok:"var(--green)",hi:"var(--red)",na:"var(--textsec)"}[st.cls];   // gris : jamais de vert sans données
   const head=st.cls==="ok"?"Aucune fermeture annoncée":st.t;
   const dd=st.cls==="ok"?st.d.replace(/^Aucune fermeture annoncée\.\s*/,""):st.d;
-  $("#statusText").innerHTML=`${esc(head)}<br><small>${esc(dd)}${st.n?" "+esc(st.n):""}${st.u?` <a href="${esc(st.u)}" target="_blank" rel="noopener">Voir l’avis officiel</a>`:""}</small>`;
+  $("#statusText").innerHTML=`${esc(head)}<br><small>${esc(dd)}${st.n?" "+esc(st.n):""}${st.u?` <a href="${esc(st.u)}" target="_blank" rel="noopener">${esc(st.ul||"Voir l’avis officiel")}</a>`:""}</small>`;
   const f=followed().some(x=>x.id===s.id),b=$("#followBtn");
   b.textContent=f?"Ne plus suivre":"Suivre cette école";b.classList.toggle("followed",f);
 }
@@ -442,6 +455,7 @@ function debugHtml(){
   ((INFO&&INFO.sources)||[]).forEach(z=>{
     const n=ALL.filter(s=>sourceMatch(z,s)).length;
     L.push(`Source « ${z.name} » (clé ${z.key||"?"}, centre ${z.cs||"?"}) : ${n} école(s) correspondent`);
+    L.push(`  dernière tentative : ${ago(z.checkedAt)||"?"} · ${z.ok===false?"ÉCHEC : "+(z.error||"cause inconnue"):"réussie"}${z.siteUpdated?" · mise à jour du site : "+z.siteUpdated:""}`);
     if(!n){const k=flat(z.key||z.cs||"").slice(0,6),c=[...new Set(ALL.filter(s=>s.csf.includes(k)).map(s=>s.cs))].slice(0,5);L.push("  centres de la base contenant « "+k+" » : "+(c.join(" | ")||"aucun"))}
   });
   const s=BY.get(SEL);if(s){const z=sourceFor(s);L.push(`École choisie : ${s.name} · centre dans la base = « ${s.cs} » · source = ${z?z.name:"aucune"}`)}
@@ -452,10 +466,13 @@ function renderClosed(){
   if(!FEED){box.innerHTML=esc(feedMsg())+(DEBUG?debugHtml():"");return}
   const t=today(),act=CLOSURES.filter(c=>(c.date||t)>=t);
   const lines=INFO.sources.map(src=>{
-    const mine=act.filter(c=>c.source===src.name||(c.cs&&src.cs&&flat(c.cs)===flat(src.cs)));
+    const mine=act.filter(c=>c.key?c.key===src.key:c.source===src.name);
     const chk=src.okAt?` · vérifié ${ago(src.okAt)}`:" · jamais vérifié";
     let txt;
-    if(mine.length){const c=mine[0],n=c.schoolId?1:ALL.filter(s=>sameCS(c,s)).length;txt=`<b>fermé ${dateLabel(c)}</b> (${n} école${n>1?"s":""})`}
+    if(mine.length){
+      const ids=new Set();mine.forEach(c=>ALL.forEach(x=>{if(sourceFor(x)===src&&covers(c,x))ids.add(x.id)}));
+      const n=ids.size,names=mine.flatMap(c=>c.schools||[]).slice(0,4).join(", ");
+      txt=`<b>fermé ${dateLabel(mine[0])}</b> (${n} école${n>1?"s":""}${names?" : "+esc(names)+(mine.flatMap(c=>c.schools||[]).length>4?"…":""):""})`}
     else if(INFO.active===false)txt="hors période de vérification";
     else if(!fresh(src))txt="non vérifié récemment";
     else txt="aucune fermeture annoncée";
@@ -521,7 +538,7 @@ function fail(m){setText("#closureText",m);console.warn(m,DIAG)}
   document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#results").style.display="none"});
   $("#followBtn").onclick=toggleFollow;
   const tn=$("#testnotif");if(tn)tn.onclick=testNotif;
-  try{await Promise.all([loadSchools(),loadClosures()])}
+  try{await Promise.all([loadSchools(),loadClosures(),loadCentres()])}
   catch(e){fail("Impossible de charger la liste des écoles. Réessayez plus tard.");return}
   if(FAILS.length)console.warn("Liste incomplète :",FAILS,DIAG);
   setLvl(LVL);renderFollowed();renderClosed();renderUpdated();pushSync();
