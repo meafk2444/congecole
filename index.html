@@ -128,7 +128,7 @@ footer a{color:inherit}
 <header class="topbar">
   <div class="title"><div class="icon"><img src="https://github.com/meafk2444/congecole/blob/main/img/icon-512.png?raw=true" alt="" width="52" height="52" draggable="false"></div><span>Congécole</span></div>
   <div class="lastupdate">Mis à jour il y a 5 minutes</div>
-  <button class="top-btn" onclick="document.querySelector('#schoolSearch').focus()">Trouver mon école</button>
+  <button class="top-btn" onclick="const el = document.querySelector('#schoolSearch'); el.focus({ preventScroll: true }); el.scrollIntoView({ behavior: 'smooth', block: 'start' });">Trouver mon école</button>
 </header>
 <main>
   <section class="first-grid">
