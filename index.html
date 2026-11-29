@@ -253,25 +253,31 @@ async function loadSchools(){
   if(!FAILS.length)store.set(KEY,{t:Date.now(),rows});
   index(rows);
 }
+let STATUS_DIAG=[];
 async function loadClosures(quiet){
   const rb=rawBase();
-  for(const u of [...(rb?[rb+"status/fermetures.json?t="+Math.floor(Date.now()/6e4)]:[]),"fermetures.json"]){
-    const name=u.startsWith("https://raw")?"GitHub":"site";
+  const urls=[...(rb?[[rb+"status/fermetures.json?t="+Math.floor(Date.now()/6e4),"branche status"]]:[]),["fermetures.json","fichier du site"]];
+  STATUS_DIAG=[];
+  for(const [u,name] of urls){
     try{
       const r=await fetch(u,{cache:"no-store"});
-      if(!r.ok){if(!quiet)DIAG.push(`fermetures.json (${name}) : HTTP ${r.status}`);continue}
-      INFO=await r.json();CLOSURES=INFO.closures||[];FEED=!!(INFO.sources&&INFO.sources.length);
-      if(!quiet)DIAG.push(`fermetures.json (${name}) : ${FEED?INFO.sources.length+" source(s)":"aucune source, le robot n’a pas encore tourné"}`);
-      return;
-    }catch(e){if(!quiet)DIAG.push(`fermetures.json (${name}) : ${e.message}`)}
+      if(!r.ok){STATUS_DIAG.push(`${name} : HTTP ${r.status}`);continue}
+      const j=await r.json();
+      // format actuel seulement : un ancien fichier (sans « centre de services » par source) fausserait tous les statuts
+      if(!(j&&j.updatedAt&&Array.isArray(j.sources)&&j.sources.every(x=>x.cs))){STATUS_DIAG.push(`${name} : ancien format, ignoré`);continue}
+      INFO=j;CLOSURES=j.closures||[];FEED=j.sources.length>0;
+      STATUS_DIAG.push(`${name} : OK, mis à jour ${ago(j.updatedAt)}, ${j.sources.length} centre(s) suivi(s)`);return;
+    }catch(e){STATUS_DIAG.push(`${name} : ${e.message}`)}
   }
+  INFO=null;CLOSURES=[];FEED=false;
 }
-const feedMsg=()=>INFO?"Le robot de vérification n’a pas encore tourné : dans GitHub, onglet Actions, lancez « Vérifier les fermetures » (Run workflow).":"Le fichier fermetures.json est introuvable.";
+const feedMsg=()=>"Les statuts de fermeture sont indisponibles pour le moment.";
 const today=()=>new Date().toLocaleDateString("en-CA",{timeZone:"America/Toronto"});
 function sameCS(c,s){const f=flat(c.cs);return String(c.cs)===s.csCode||(f.length>3&&!!s.csf&&(s.csf===f||s.csf.includes(f)||f.includes(s.csf)))}
 function closure(id){
   const s=BY.get(id);if(!s)return null;const t=today();
-  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(c.cs&&sameCS(c,s))))||null;
+  const src=sourceFor(s);
+  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(c.cs&&sameCS(c,s))||(src&&c.source===src.name)))||null;
 }
 const ageMin=iso=>iso?Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000)):null;
 function ago(iso){
@@ -290,7 +296,7 @@ const dateLabel=c=>c.date&&c.date!==today()?"le "+c.date:"aujourd’hui";
 function statusOf(s){
   if(!FEED)return{cls:"na",t:"Statut inconnu",d:feedMsg()};
   const src=sourceFor(s);
-  if(!src)return{cls:"na",t:"Non suivie",d:"Congécole ne vérifie pas encore les annonces de ce centre de services : le statut de cette école est inconnu."};
+  if(!src)return{cls:"na",t:"Pas de données",d:`Congécole ne surveille pas encore les annonces de ce centre de services (${s.cs}) : impossible de dire si l’école est ouverte ou fermée.`};
   const chk=src.okAt?`Dernière vérification : ${when(src.okAt)}.`:"Jamais vérifié.";
   const c=closure(s.id);
   if(c)return{cls:"hi",t:"Fermée",d:`${dateLabel(c)}${c.time?" · détectée à "+c.time:""}${c.source?" · "+c.source:""} · ${chk}`,n:c.note,u:/^https?:/.test(c.url||"")?c.url:""};
@@ -299,7 +305,8 @@ function statusOf(s){
   return{cls:"ok",t:"Ouverte",d:`Aucune fermeture annoncée. ${chk}${src.ok===false?" La dernière tentative de vérification a échoué.":""}`};
 }
 const followed=()=>store.get("follow",[]);
-const sourceFor=s=>((INFO&&INFO.sources)||[]).find(z=>z.cs&&sameCS({cs:z.cs},s))||null;
+const sourceMatch=(z,s)=>!!((z.cs&&sameCS({cs:z.cs},s))||(z.key&&s.csf&&s.csf.includes(flat(z.key))));
+const sourceFor=s=>((INFO&&INFO.sources)||[]).find(z=>sourceMatch(z,s))||null;
 function pushKeyFor(s){const x=sourceFor(s);return x&&x.key?x.key:null}
 function initPush(){
   if(!ONESIGNAL_APP_ID)return;
@@ -418,9 +425,22 @@ function renderFollowed(){
     b.onclick=()=>pick(x.id,true);w.appendChild(b);
   });
 }
+const DEBUG=/[?&]debug\b/.test(location.search);
+function debugHtml(){
+  const L=[];
+  L.push(`Écoles chargées : ${ALL.length}`);
+  DIAG.forEach(x=>L.push(x));STATUS_DIAG.forEach(x=>L.push("statuts · "+x));
+  ((INFO&&INFO.sources)||[]).forEach(z=>{
+    const n=ALL.filter(s=>sourceMatch(z,s)).length;
+    L.push(`Source « ${z.name} » (clé ${z.key||"?"}, centre ${z.cs||"?"}) : ${n} école(s) correspondent`);
+    if(!n){const k=flat(z.key||z.cs||"").slice(0,6),c=[...new Set(ALL.filter(s=>s.csf.includes(k)).map(s=>s.cs))].slice(0,5);L.push("  centres de la base contenant « "+k+" » : "+(c.join(" | ")||"aucun"))}
+  });
+  const s=BY.get(SEL);if(s){const z=sourceFor(s);L.push(`École choisie : ${s.name} · centre dans la base = « ${s.cs} » · source = ${z?z.name:"aucune"}`)}
+  return "<hr>"+L.map(esc).join("<br>");
+}
 function renderClosed(){
   const box=$("#closureText");if(!box)return;
-  if(!FEED){box.textContent=feedMsg();return}
+  if(!FEED){box.innerHTML=esc(feedMsg())+(DEBUG?debugHtml():"");return}
   const t=today(),act=CLOSURES.filter(c=>(c.date||t)>=t);
   const lines=INFO.sources.map(src=>{
     const mine=act.filter(c=>c.source===src.name||(c.cs&&src.cs&&flat(c.cs)===flat(src.cs)));
@@ -432,7 +452,7 @@ function renderClosed(){
     else txt="aucune fermeture annoncée";
     return `<b>${esc(src.cs||src.name)}</b> : ${txt}${esc(chk)}`;
   });
-  box.innerHTML=lines.join("<br>")+"<br>Seuls ces centres de services sont vérifiés pour l’instant. Pour les autres, visitez le site Web de votre centre de services scolaire.";
+  box.innerHTML=lines.join("<br>")+"<br>Seuls ces centres de services sont vérifiés pour l’instant. Pour les autres, visitez le site Web de votre centre de services scolaire."+(DEBUG?debugHtml():"");
 }
 function renderUpdated(){
   const e=$("#maj")||$(".lastupdate");if(!e)return;
