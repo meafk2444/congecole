@@ -1,0 +1,726 @@
+[
+ {
+  "key": "kamouraska",
+  "name": "Kamouraska–Rivière-du-Loup",
+  "region": "Bas-Saint-Laurent",
+  "type": "francophone",
+  "method": "Site dédié aux fermetures (infofermeture)",
+  "site": "https://www.csskamloup.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "monts_et_marees",
+  "name": "Monts-et-Marées",
+  "region": "Bas-Saint-Laurent",
+  "type": "francophone",
+  "method": "Page Info-suspension",
+  "site": "https://www.cssmm.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "phares",
+  "name": "Phares",
+  "region": "Bas-Saint-Laurent",
+  "type": "francophone",
+  "method": "Page Info-suspension (liste de toutes les écoles)",
+  "site": "https://www.cssphares.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": true
+ },
+ {
+  "key": "fleuve_et_des_lacs",
+  "name": "Fleuve-et-des-Lacs",
+  "region": "Bas-Saint-Laurent",
+  "type": "francophone",
+  "method": "Page Info-suspension",
+  "site": "https://cssfl.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "chic_chocs",
+  "name": "Chic-Chocs",
+  "region": "Gaspésie–Îles-de-la-Madeleine",
+  "type": "francophone",
+  "method": "Page Info-suspension (liste de toutes les écoles)",
+  "site": "https://csscc.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": true
+ },
+ {
+  "key": "des_iles",
+  "name": "Îles",
+  "region": "Gaspésie–Îles-de-la-Madeleine",
+  "type": "francophone",
+  "method": "Facebook du centre de services et radio CFIM, très tôt le matin",
+  "site": "https://cssdesiles.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "rene_levesque",
+  "name": "René-Lévesque",
+  "region": "Gaspésie–Îles-de-la-Madeleine",
+  "type": "francophone",
+  "method": "Page « Alertes tempêtes » du site",
+  "site": "https://www.cssrl.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "moyenne_cote_nord",
+  "name": "Moyenne-Côte-Nord",
+  "region": "Côte-Nord",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.csmcn.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "estuaire",
+  "name": "Estuaire",
+  "region": "Côte-Nord",
+  "type": "francophone",
+  "method": "Médias du territoire seulement, sans détail",
+  "site": "https://cssestuaire.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "fer",
+  "name": "Fer",
+  "region": "Côte-Nord",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.csdufer.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "littoral",
+  "name": "Littoral",
+  "region": "Côte-Nord",
+  "type": "particulier",
+  "method": "Radio, Facebook des écoles, courriel, Mozaïk-Portail ; décision par la direction de l’école",
+  "site": "https://cssdulittoral.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "or_et_des_bois",
+  "name": "Or-et-des-Bois",
+  "region": "Abitibi-Témiscamingue",
+  "type": "francophone",
+  "method": "Transport scolaire seulement : texto « ALERTE-TRANSPORT » sur inscription, site, Facebook, médias locaux",
+  "site": "https://www.cssob.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "rouyn_noranda",
+  "name": "Rouyn-Noranda",
+  "region": "Abitibi-Témiscamingue",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssrn.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "lac_abitibi",
+  "name": "Lac-Abitibi",
+  "region": "Abitibi-Témiscamingue",
+  "type": "francophone",
+  "method": "Facebook, application mobile, site web, message d’accueil téléphonique ; décision à 6 h 30",
+  "site": "https://cssla.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "lac_temiscamingue",
+  "name": "Lac-Témiscamingue",
+  "region": "Abitibi-Témiscamingue",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://csslt.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "harricana",
+  "name": "Harricana",
+  "region": "Abitibi-Témiscamingue",
+  "type": "francophone",
+  "method": "Transport seulement : site et Facebook dès 6 h 30",
+  "site": "https://www.cssh.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "baie_james",
+  "name": "Baie-James",
+  "region": "Nord-du-Québec",
+  "type": "francophone",
+  "method": "Avis spécial sur les ondes de TVA ; cours suspendus à -45 °C de refroidissement éolien",
+  "site": "https://cssbj.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "crie",
+  "name": "Crie (Cree School Board)",
+  "region": "Nord-du-Québec",
+  "type": "particulier",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://eeyoueducation.ca",
+  "confidence": "Faible",
+  "tracked": false,
+  "match": [
+   "crie",
+   "cree"
+  ]
+ },
+ {
+  "key": "kativik",
+  "name": "Kativik",
+  "region": "Nord-du-Québec",
+  "type": "particulier",
+  "method": "Communiqués ponctuels et réseaux sociaux",
+  "site": "https://www.kativik.qc.ca/en/",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "charlevoix",
+  "name": "Charlevoix",
+  "region": "Capitale-Nationale",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.csscharlevoix.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "capitale",
+  "name": "Capitale",
+  "region": "Capitale-Nationale",
+  "type": "francophone",
+  "method": "Site, Facebook, message téléphonique 418 686-4040, radios et télés locales ; publication vers 6 h",
+  "site": "https://cssc.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "portneuf",
+  "name": "Portneuf",
+  "region": "Capitale-Nationale",
+  "type": "francophone",
+  "method": "Site et Facebook dès 6 h",
+  "site": "https://cssportneuf.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "decouvreurs",
+  "name": "Découvreurs",
+  "region": "Capitale-Nationale",
+  "type": "francophone",
+  "method": "Bannière « Alerte tempête » et articles « Suspension des activités du… » sur le site",
+  "site": "https://www.cssdd.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": true
+ },
+ {
+  "key": "premieres_seigneuries",
+  "name": "Premières-Seigneuries",
+  "region": "Capitale-Nationale",
+  "type": "francophone",
+  "method": "Site, Facebook et message téléphonique 418 666-4666, avant 6 h 30",
+  "site": "https://www.cssps.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "rives_du_saguenay",
+  "name": "Rives-du-Saguenay",
+  "region": "Saguenay–Lac-Saint-Jean",
+  "type": "francophone",
+  "method": "Site, réseaux sociaux et médias",
+  "site": "https://csrsaguenay.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "jonquiere",
+  "name": "De La Jonquière",
+  "region": "Saguenay–Lac-Saint-Jean",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssdlj.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "lac_saint_jean",
+  "name": "Lac-Saint-Jean",
+  "region": "Saguenay–Lac-Saint-Jean",
+  "type": "francophone",
+  "method": "Alerte sur l’accueil du site, Facebook, médias régionaux, courriel via Mozaïk Parents",
+  "site": "https://csslsj.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "pays_des_bleuets",
+  "name": "Pays-des-Bleuets",
+  "region": "Saguenay–Lac-Saint-Jean",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://csspb.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "beauce_etchemin",
+  "name": "Beauce-Etchemin",
+  "region": "Chaudière-Appalaches",
+  "type": "francophone",
+  "method": "Site dès 6 h, Facebook, une douzaine de radios",
+  "site": "https://cssbe.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "cote_du_sud",
+  "name": "Côte-du-Sud",
+  "region": "Chaudière-Appalaches",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://csscotesud.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "navigateurs",
+  "name": "Navigateurs",
+  "region": "Chaudière-Appalaches",
+  "type": "francophone",
+  "method": "Site, taformation.ca, Facebook « CSSNavigateurs », courriel, dès 5 h 45",
+  "site": "https://cssdn.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "appalaches",
+  "name": "Appalaches",
+  "region": "Chaudière-Appalaches / Centre-du-Québec",
+  "type": "francophone",
+  "method": "Décision avant 6 h 30 (canal non précisé)",
+  "site": "https://cssa.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "bois_francs",
+  "name": "Bois-Francs",
+  "region": "Centre-du-Québec",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.cssbf.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "chenes",
+  "name": "Chênes",
+  "region": "Centre-du-Québec",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.cssdeschenes.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "riveraine",
+  "name": "Riveraine",
+  "region": "Centre-du-Québec / Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssdlr.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "energie",
+  "name": "Énergie",
+  "region": "Mauricie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssenergie.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "chemin_du_roy",
+  "name": "Chemin-du-Roy",
+  "region": "Mauricie",
+  "type": "francophone",
+  "method": "Annonce par les médias, sans détails",
+  "site": "https://csscdr.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "region_de_sherbrooke",
+  "name": "Région-de-Sherbrooke",
+  "region": "Estrie",
+  "type": "francophone",
+  "method": "« Alerte rouge » en haut de l’accueil entre 6 h et 6 h 30, Facebook",
+  "site": "https://cssrs.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "hauts_cantons",
+  "name": "Hauts-Cantons",
+  "region": "Estrie",
+  "type": "francophone",
+  "method": "Alerte rouge sur le site, Facebook, messages enregistrés (819 832-4953 puis 4444), télés et radios de l’Estrie",
+  "site": "https://ecole.csshc.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "sommets",
+  "name": "Sommets",
+  "region": "Estrie",
+  "type": "francophone",
+  "method": "Accueil et section « Info-intempéries » avant 6 h 30, Facebook, médias",
+  "site": "https://www.cssds.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "val_des_cerfs",
+  "name": "Val-des-Cerfs",
+  "region": "Estrie / Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssvdc.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "pointe_de_l_ile",
+  "name": "Pointe-de-l’Île",
+  "region": "Montréal",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.csspi.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "de_montreal",
+  "name": "Montréal",
+  "region": "Montréal",
+  "type": "francophone",
+  "method": "Décision de la direction générale ; canaux non publiés",
+  "site": "https://www.cssdm.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "marguerite_bourgeoys",
+  "name": "Marguerite-Bourgeoys",
+  "region": "Montréal",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.cssmb.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "laval",
+  "name": "Laval",
+  "region": "Laval",
+  "type": "francophone",
+  "method": "Site « Info-Neige » et Facebook, sans heure fixe",
+  "site": "https://csslaval.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "mille_iles",
+  "name": "Mille-Îles",
+  "region": "Laurentides / Lanaudière",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.cssmi.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "affluents",
+  "name": "Affluents",
+  "region": "Lanaudière",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssda.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "des_laurentides",
+  "name": "Laurentides",
+  "region": "Laurentides / Lanaudière",
+  "type": "francophone",
+  "method": "Site, message 819 326-0333, Facebook, radios et télés",
+  "site": "https://csslaurentides.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "samares",
+  "name": "Samares",
+  "region": "Lanaudière",
+  "type": "francophone",
+  "method": "Radio, télé, site, courriel « info-tempête »",
+  "site": "https://ancien.csssamares.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "hautes_laurentides",
+  "name": "Hautes-Laurentides",
+  "region": "Laurentides / Outaouais",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://csshl.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "riviere_du_nord",
+  "name": "Rivière-du-Nord",
+  "region": "Laurentides",
+  "type": "francophone",
+  "method": "Alerte sur l’accueil, texto du 277736 (Mozaïk), message 450 438-3131, vers 6 h",
+  "site": "https://cssrdn.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "coeur_des_vallees",
+  "name": "Cœur-des-Vallées",
+  "region": "Outaouais",
+  "type": "francophone",
+  "method": "Alerte sur le site, Facebook, vers 5 h 45",
+  "site": "https://www.csscv.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "draveurs",
+  "name": "Draveurs",
+  "region": "Outaouais",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.cssd.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "hauts_bois_de_l_outaouais",
+  "name": "Hauts-Bois-de-l’Outaouais",
+  "region": "Outaouais",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.csshbo.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "portages_de_l_outaouais",
+  "name": "Portages-de-l’Outaouais",
+  "region": "Outaouais",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.csspo.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "saint_hyacinthe",
+  "name": "Saint-Hyacinthe",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Application IdSide, courriel, site, Facebook, boîte vocale 450 773-8401",
+  "site": "https://www.csssh.gouv.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "grandes_seigneuries",
+  "name": "Grandes-Seigneuries",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Accueil, Facebook, message 514 380-8899, radios",
+  "site": "https://www.cssdgs.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "hautes_rivieres",
+  "name": "Hautes-Rivières",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Accueil, Facebook, boîtes vocales, radios et télés",
+  "site": "https://www.cssdhr.gouv.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "vallee_des_tisserands",
+  "name": "Vallée-des-Tisserands",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssvt.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "sorel_tracy",
+  "name": "Sorel-Tracy",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssst.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "patriotes",
+  "name": "Patriotes",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssp.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "trois_lacs",
+  "name": "Trois-Lacs",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://csstl.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "marie_victorin",
+  "name": "Marie-Victorin",
+  "region": "Montérégie",
+  "type": "francophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://cssmv.gouv.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "central_quebec",
+  "name": "Central Québec",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Page « Establishment Closures », courriel, Facebook, avis « Weather-Watch » la veille",
+  "site": "https://www.cqsb.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "eastern_shores",
+  "name": "Eastern Shores",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.essb.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "eastern_townships",
+  "name": "Eastern Townships",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.etsb.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "english_montreal",
+  "name": "English Montréal",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Bandeau « IMPORTANT NOTICE » sur le site",
+  "site": "https://www.emsb.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "lester_b_pearson",
+  "name": "Lester B. Pearson",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Site web et médias locaux",
+  "site": "https://halls.lbpsb.qc.ca",
+  "confidence": "Moyenne",
+  "tracked": false
+ },
+ {
+  "key": "new_frontiers",
+  "name": "New Frontiers",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Site, Facebook, CJAD 800 et autres radios, CTV, RDI, avant 6 h 30",
+  "site": "https://www.nfsb.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "riverside",
+  "name": "Riverside",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Fenêtre contextuelle sur le site, Facebook, SMS sur inscription, avant 6 h",
+  "site": "https://www.rsb.qc.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ },
+ {
+  "key": "sir_wilfrid_laurier",
+  "name": "Sir Wilfrid Laurier",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Méthode d’annonce non confirmée",
+  "site": "https://www.swlauriersb.qc.ca",
+  "confidence": "Faible",
+  "tracked": false
+ },
+ {
+  "key": "western_quebec",
+  "name": "Western Québec",
+  "region": "Provincial (anglophone)",
+  "type": "anglophone",
+  "method": "Page « Inclement Weather », Facebook, X",
+  "site": "https://westernquebec.ca",
+  "confidence": "Élevée",
+  "tracked": false
+ }
+]
