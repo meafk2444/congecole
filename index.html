@@ -47,7 +47,8 @@ a:active {color: #0e90ad;}
 *{box-sizing:border-box}
 body{
     margin:0;font-familY:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--textdark);
-    background-color:var(--blue1); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.19' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M42 15v42M24 25l36 22M60 25L24 47M42 8l-6 8m6-8 6 8M42 64l-6-8m6 8 6-8'/%3E%3Cpath d='M145 105v42m-18-32 36 22m0-22-36 22m18-39-6 8m6-8 6 8m-6 60-6-8m6 8 6-8'/%3E%3C/g%3E%3C/svg%3E"); background-size: 200px 200px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cdefs%3E%3Cpath id='f' d='M0 0L0 -40M0 -21L-10 -28M0 -21L10 -28M0 -30L-7 -35M0 -30L7 -35M0 0L35 -20M18 -10L19 -22M18 -10L29 -5M26 -15L27 -23M26 -15L34 -12M0 0L35 20M18 10L29 5M18 10L19 22M26 15L34 12M26 15L27 23M0 0L0 40M0 21L10 28M0 21L-10 28M0 30L7 35M0 30L-7 35M0 0L-35 20M-18 10L-19 22M-18 10L-29 5M-26 15L-27 23M-26 15L-34 12M0 0L-35 -20M-18 -10L-29 -5M-18 -10L-19 -22M-26 -15L-34 -12M-26 -15L-27 -23'/%3E%3C/defs%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round'%3E%3Cg opacity='0.17'%3E%3Cuse href='%23f' transform='translate(70 90) rotate(12) scale(0.85)'/%3E%3C/g%3E%3Cg opacity='0.11'%3E%3Cuse href='%23f' transform='translate(250 40) rotate(40) scale(0.45)'/%3E%3C/g%3E%3Cg opacity='0.14'%3E%3Cuse href='%23f' transform='translate(420 150) rotate(0) scale(1.15)'/%3E%3C/g%3E%3Cg opacity='0.12'%3E%3Cuse href='%23f' transform='translate(150 300) rotate(25) scale(0.55)'/%3E%3C/g%3E%3Cg opacity='0.16'%3E%3Cuse href='%23f' transform='translate(330 360) rotate(18) scale(0.95)'/%3E%3C/g%3E%3Cg opacity='0.1'%3E%3Cuse href='%23f' transform='translate(470 470) rotate(50) scale(0.40)'/%3E%3C/g%3E%3Cg opacity='0.12'%3E%3Cuse href='%23f' transform='translate(40 440) rotate(33) scale(0.70)'/%3E%3C/g%3E%3Cg opacity='0.09'%3E%3Cuse href='%23f' transform='translate(240 200) rotate(5) scale(0.30)'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    background-size:520px 520px;
 }
 button,input{font:inherit}
 button{cursor:pointer}
@@ -275,7 +276,7 @@ const KEY="cg.schools.v2";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let ALL=[],BY=new Map(),CLOSURES=[],INFO=null,FEED=false,FAILS=[],DIAG=[],SEL=null,LVL=store.get("niv","prim"),lastMeteo=null,mseq=0,PUSH=null;
+let ALL=[],BY=new Map(),CLOSURES=[],INFO=null,FEED=false,FAILS=[],DIAG=[],SEL=null,LVL=store.get("niv","prim"),lastMeteo=null,mseq=0,PUSH=null,W=null;
 
 /* ---------- données ---------- */
 function rawBase(){   // adresse « brute » du dépôt GitHub : toujours à jour, même si le site n’a pas été republié
@@ -370,9 +371,9 @@ const hasWord=(h,n)=>!!n&&!!h&&new RegExp("(^| )"+n.replace(/[.*+?^${}()|[\]\\]/
 const matchWords=z=>(z.match||(z.key?[z.key]:[z.cs])).map(flat).filter(Boolean);
 const nameMatch=(n,s)=>{const a=flat(n),b=flat(s.name);return a.length>=4&&(b.includes(a)||a.includes(b))};
 const covers=(c,s)=>Array.isArray(c.schools)?c.schools.some(n=>nameMatch(n,s)):true;   // fermeture d’écoles précises, ou de tout le centre
-function closure(id){
+function closure(id,date){   // date : jour affiché ; sans date : toute fermeture à venir (notifications)
   const s=BY.get(id);if(!s)return null;const t=today(),src=sourceFor(s);
-  return CLOSURES.find(c=>(c.date||t)>=t&&(String(c.schoolId||"")===id||(src&&(c.key?c.key===src.key:c.source===src.name)&&covers(c,s))))||null;
+  return CLOSURES.find(c=>(date?(c.date||t)===date:(c.date||t)>=t)&&(String(c.schoolId||"")===id||(src&&(c.key?c.key===src.key:c.source===src.name)&&covers(c,s))))||null;
 }
 const ageMin=iso=>iso?Math.max(0,Math.round((Date.now()-Date.parse(iso))/60000)):null;
 function ago(iso){
@@ -386,7 +387,13 @@ function when(iso){
   const d=new Date(iso),tz="America/Toronto",hm=d.toLocaleTimeString("fr-CA",{timeZone:tz,hour:"numeric",minute:"2-digit"});
   return d.toLocaleDateString("en-CA",{timeZone:tz})===today()?`aujourd’hui à ${hm}`:`le ${d.toLocaleDateString("fr-CA",{timeZone:tz,day:"numeric",month:"short"})} à ${hm}`;
 }
-const dateLabel=c=>c.date&&c.date!==today()?"le "+c.date:"aujourd’hui";
+function dateLabel(c){   // « aujourd’hui », « demain » ou « le 7 décembre »
+  const d=c.date;if(!d||d===today())return"aujourd’hui";
+  const t=new Date(today()+"T12:00:00Z");t.setUTCDate(t.getUTCDate()+1);
+  if(d===t.toISOString().slice(0,10))return"demain";
+  const [y,mo,dd]=d.split("-").map(Number);
+  return"le "+(dd===1?"1er":dd)+" "+new Intl.DateTimeFormat("fr-CA",{timeZone:"UTC",month:"long"}).format(new Date(Date.UTC(y,mo-1,dd,12)));
+}
 
 function statusOf(s){
   if(!FEED)return{cls:"na",t:"Statut inconnu",d:feedMsg()};
@@ -396,7 +403,7 @@ function statusOf(s){
     return{cls:"na",t:"Pas de données",d:`Congécole ne surveille pas encore les annonces de ce centre de services (${s.cs}).${how}`,u:dr&&/^https?:/.test(dr.site||"")?dr.site:"",ul:"Site du centre de services"};
   }
   const chk=src.okAt?`Dernière vérification : ${when(src.okAt)}.`:"Jamais vérifié.";
-  const c=closure(s.id);
+  const c=closure(s.id,targetKey());
   if(c)return{cls:"hi",t:"Fermée",d:`${dateLabel(c)}${c.time?" · détectée à "+c.time:""}${c.source?" · "+c.source:""} · ${chk}`,n:c.note,u:/^https?:/.test(c.url||"")?c.url:""};
   if(INFO.active===false)return{cls:"na",t:"Hors période de vérification",d:`Les annonces ne sont vérifiées que pendant les périodes de classe. ${chk}`};
   if(!fresh(src))return{cls:"na",t:"Non vérifiée récemment",d:chk};
@@ -445,11 +452,13 @@ async function testNotif(){
   notify("Congécole",{body:"Ceci est un test : les notifications fonctionnent.",icon:"img/icon-192.png"});
 }
 
-function nextWeekday(){
-  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date());
-  const g=t=>p.find(x=>x.type===t).value,wd=g("weekday");
-  return new Date(Date.UTC(+g("year"),+g("month")-1,+g("day")+(wd==="Fri"?3:wd==="Sat"?2:1),12));
+function targetDay(){   // jour affiché : aujourd’hui avant midi (lun.–ven.), sinon le prochain jour de classe
+  const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/Toronto",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g=t=>p.find(x=>x.type===t).value,wd=g("weekday"),h=+g("hour")%24;
+  const add=["Mon","Tue","Wed","Thu","Fri"].includes(wd)&&h<12?0:wd==="Fri"?3:wd==="Sat"?2:1;
+  return new Date(Date.UTC(+g("year"),+g("month")-1,+g("day")+add,12));
 }
+const targetKey=()=>targetDay().toISOString().slice(0,10);
 function score(d){let s=0,w=[];
   if(d.snow>=25){s+=55;w.push(`Très forte neige : ${d.snow.toFixed(0)} cm`)}else if(d.snow>=15){s+=42;w.push(`Forte neige : ${d.snow.toFixed(0)} cm`)}else if(d.snow>=8){s+=22;w.push(`Neige modérée : ${d.snow.toFixed(0)} cm`)}
   if(d.frz){s+=38;w.push("Pluie verglaçante prévue")}
@@ -463,8 +472,8 @@ const LV={Primaire:"prim",Secondaire:"sec"};
 const setText=(sel,t)=>{const e=$(sel);if(e)e.textContent=t};
 const LONG=n=>n===1?"1":String(n);
 function dayLabel(){
-  const s=new Intl.DateTimeFormat("fr-CA",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(nextWeekday());
-  return s.charAt(0).toUpperCase()+s.slice(1);
+  const s=new Intl.DateTimeFormat("fr-CA",{timeZone:"UTC",weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(targetDay());
+  return (s.charAt(0).toUpperCase()+s.slice(1)).replace(/^(\S+) 1 /,"$1 1er ");
 }
 function setLvl(l){
   LVL=l;store.set("niv",l);
@@ -498,6 +507,14 @@ function pick(id,scroll){
   if(id!==lastMeteo){lastMeteo=id;meteo(s)}
   if(scroll&&innerWidth<700)$("#detail").scrollIntoView({behavior:"smooth"});
 }
+function paintWeather(){   // jauge : 100 % dès qu’une fermeture est annoncée pour le jour affiché
+  const s=BY.get(SEL);if(!s||!W||W.id!==SEL)return;
+  const closed=!!closure(SEL,targetKey()),needle=$("#needle");
+  if(!W.sc&&!closed){setText("#gaugeLabel","Estimation indisponible");if(needle)needle.style.display="none";return}
+  const v=closed?100:W.sc.s,p=Math.max(2,Math.min(98,v))+"%";
+  $("#gauge").style.setProperty("--prob",p);if(needle){needle.style.setProperty("--prob",p);needle.style.display=""}
+  setText("#gaugeLabel",closed?"Fermeture annoncée · 100 %":(v<20?"Fermeture très peu probable":v<45?"Fermeture peu probable":v<70?"Fermeture possible":"Fermeture très probable")+` · ${v} %`);
+}
 function renderDetail(){
   const s=BY.get(SEL),d=$("#detail");
   if(!s){d.hidden=true;return}
@@ -511,7 +528,7 @@ function renderDetail(){
   const dd=st.cls==="ok"?st.d.replace(/^Aucune fermeture annoncée\.\s*/,""):st.d;
   $("#statusText").innerHTML=`${esc(head)}<br><small>${esc(dd)}${st.n?" "+esc(st.n):""}${st.u?` <a href="${esc(st.u)}" target="_blank" rel="noopener">${esc(st.ul||"Voir l’avis officiel")}</a>`:""}</small>`;
   const f=followed().some(x=>x.id===s.id),b=$("#followBtn");
-  b.textContent=f?"Ne plus suivre":"Suivre cette école";b.classList.toggle("followed",f);
+  b.textContent=f?"Ne plus suivre":"Suivre cette école";b.classList.toggle("followed",f);paintWeather();
 }
 function renderFollowed(){
   const f=followed(),w=$("#followedSchools"),hint=$("#followHint");
@@ -566,11 +583,37 @@ async function toggleFollow(){
 }
 
 /* ---------- météo (prochain jour de classe, école sélectionnée) ---------- */
+/* ---------- alertes officielles d’Environnement Canada (données ouvertes) ---------- */
+async function alertsFor(la,lo,key){
+  const none={bonus:0,names:[]};
+  try{
+    const e=0.02,bbox=[lo-e,la-e,lo+e,la+e].map(x=>x.toFixed(3)).join(",");
+    const r=await fetch(`https://api.weather.gc.ca/collections/weather-alerts/items?f=json&lang=fr&limit=50&bbox=${bbox}`,{signal:AbortSignal.timeout?AbortSignal.timeout(6000):undefined});
+    if(!r.ok)return none;
+    const j=await r.json(),t0=Date.parse(key+"T09:00:00Z"),t1=Date.parse(key+"T21:00:00Z"),found=new Map();
+    for(const f of j.features||[]){
+      const p=f.properties||{},name=p.alert_short_name_fr||p.alert_name_fr||"",n=flat(name),type=flat(p.alert_type||"");
+      if(!n||/termin|ended|annul|cancel/.test(flat((p.status_fr||"")+" "+type)))continue;
+      const end=Date.parse(p.expiration_datetime||p.event_end_datetime||""),pub=Date.parse(p.publication_datetime||"");
+      if((end&&end<t0)||(pub&&pub>t1))continue;                         // pas en vigueur pendant le prochain jour de classe
+      const warn=/avertissement/.test(n)||type==="warning",watch=/veille/.test(n)||type==="watch";
+      let pts=0;
+      if(/tempete hivernale|blizzard|poudrerie/.test(n))pts=warn?35:watch?15:6;
+      else if(/verglac|verglas/.test(n))pts=warn?30:watch?12:5;
+      else if(/refroidissement eolien|froid extreme/.test(n))pts=warn?25:watch?10:5;
+      else if(/neige/.test(n))pts=warn?25:watch?10:4;
+      else if(/vents? (violents|forts)|rafales/.test(n))pts=warn?15:watch?6:3;
+      if(pts)found.set(name,Math.max(found.get(name)||0,pts));
+    }
+    return{bonus:Math.min(40,[...found.values()].reduce((a,b)=>a+b,0)),names:[...found.keys()]};
+  }catch(e){return none}   // service indisponible ou bloqué : on garde la prévision météo seule
+}
 async function meteo(s){
   const my=++mseq;
   let la=s.lat,lo=s.lon;if(!(la>40&&la<64&&lo<-55&&lo>-90)){la=46.8;lo=-71.2}
-  const key=nextWeekday().toISOString().slice(0,10),needle=$("#needle");
+  const key=targetKey(),needle=$("#needle");
   ["#snow","#feels","#gusts"].forEach(i=>setText(i,"…"));setText("#phenomenon","Chargement de la météo…");
+  setText("#gaugeLabel","Chargement…");if(needle)needle.style.display="none";
   try{
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la.toFixed(3)}&longitude=${lo.toFixed(3)}&hourly=apparent_temperature,snowfall,wind_gusts_10m,weather_code&timezone=America%2FToronto&forecast_days=7`);
     if(!r.ok)throw new Error("HTTP "+r.status);
@@ -580,15 +623,17 @@ async function meteo(s){
       d.snow+=H.snowfall[i]||0;d.tmin=Math.min(d.tmin,H.apparent_temperature[i]);d.gust=Math.max(d.gust,H.wind_gusts_10m[i]);
       if([56,57,66,67].includes(H.weather_code[i]))d.frz=true});
     if(!n)throw new Error("pas de données pour "+key);
-    const sc=score(d),p=Math.max(1,Math.min(99,sc.s))+"%";
+    const sc=score(d),al=await alertsFor(la,lo,key);if(my!==mseq)return;
+    sc.s=Math.min(100,sc.s+al.bonus);
+    sc.w=[...al.names.map(n=>"Environnement Canada : "+n),...sc.w.filter(x=>!/^Aucun phénomène/.test(x))];
+    if(!sc.w.length)sc.w=["Aucun phénomène météorologique prévu"];
     setText("#snow",`${Math.round(d.snow)} cm`);setText("#feels",`${Math.round(d.tmin)} °C`);setText("#gusts",`${Math.round(d.gust)} km/h`);
     setText("#phenomenon",sc.w.join(" · "));
-    $("#gauge").style.setProperty("--prob",p);if(needle){needle.style.setProperty("--prob",p);needle.style.display=""}
-    setText("#gaugeLabel",(sc.s<20?"Fermeture très peu probable":sc.s<45?"Fermeture peu probable":sc.s<70?"Fermeture possible":"Fermeture très probable")+` · ${sc.s} %`);
+    W={id:s.id,key,sc};paintWeather();
   }catch(e){
     lastMeteo=null;if(my!==mseq)return;
     ["#snow","#feels","#gusts"].forEach(i=>setText(i,"—"));setText("#phenomenon","Prévisions météo indisponibles pour le moment.");
-    setText("#gaugeLabel","Estimation indisponible");if(needle)needle.style.display="none";
+    W={id:s.id,key,sc:null};paintWeather();
   }
 }
 
@@ -616,7 +661,7 @@ function fail(m){setText("#closureText",m);console.warn(m,DIAG)}
   checkNotifs();
   setInterval(refresh,2*60*1000);                       // relit l’état publié par le robot
   setInterval(renderUpdated,30*1000);                   // « il y a x minutes »
-  setInterval(()=>{renderDetail();renderFollowed();renderClosed()},60*1000);   // la fraîcheur change avec le temps
+  setInterval(()=>{renderDetail();renderFollowed();renderClosed();const s=BY.get(SEL);if(s&&W&&W.key!==targetKey()){lastMeteo=s.id;meteo(s)}},60*1000);   // et on change de jour à midi   // la fraîcheur change avec le temps
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
   setInterval(()=>{const s=BY.get(SEL);if(s&&!document.hidden){lastMeteo=s.id;meteo(s)}},30*60*1000);
 })();
