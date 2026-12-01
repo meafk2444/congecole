@@ -3,6 +3,7 @@ import fs from "node:fs";
 import { execSync, execFileSync } from "node:child_process";
 import { check as cssdd } from "./parsers/cssdd.mjs";
 import { check as infosuspension } from "./parsers/infosuspension.mjs";
+import { computeRisk } from "./risk.mjs";
 const PARSERS = { cssdd, infosuspension };
 const TZ = "America/Toronto", now = process.env.NOW ? new Date(process.env.NOW) : new Date();   // NOW : pour les essais seulement
 const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false,weekday:"short",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now).map(x=>[x.type,x.value]));
@@ -20,9 +21,10 @@ const old = readOld(), oldC = old.closures || [], oldS = old.sources || [];
 const nowIso = now.toISOString();
 const nowFr = new Intl.DateTimeFormat("fr-CA",{timeZone:TZ,dateStyle:"short",timeStyle:"short"}).format(now);
 
-function save(closures, srcOut, isActive = true) {   // écrit out/fermetures.json ; le workflow le publie sur la branche « status »
+const keep = { risk: old.risk, alerts: old.alerts, riskAt: old.riskAt };   // risques et alertes précédents (conservés hors période)
+function save(closures, srcOut, isActive = true, extra = keep) {   // écrit out/fermetures.json ; le workflow le publie sur la branche « status »
   fs.mkdirSync("out", { recursive: true });
-  fs.writeFileSync("out/fermetures.json", JSON.stringify({ updated: nowFr, updatedAt: nowIso, active: isActive, sources: srcOut, closures }, null, 1));
+  fs.writeFileSync("out/fermetures.json", JSON.stringify({ updated: nowFr, updatedAt: nowIso, active: isActive, sources: srcOut, closures, ...extra }, null, 1));
   console.log("out/fermetures.json écrit.");
 }
 
@@ -119,4 +121,9 @@ for (const c of closures) {
     await ntfy("congecole", `${c.cs} : ${c.schools ? c.schools.length + " école(s) fermée(s)" : "écoles fermées"} ${c.date === today ? "aujourd'hui" : "le " + c.date}.\n${(c.note || "").slice(0, 160)}`);
   }
 }
-save(closures, srcOut.filter(m => !m.experimental || m.okAt));   // une source à l'essai n'apparaît dans l'app qu'après une première lecture réussie
+let extra = keep;
+try {
+  extra = await computeRisk({ today, nextDay, fetchJson: async u => JSON.parse(await fetchText(u)), readText: f => fs.readFileSync(f) });
+  console.log("risques calculés : " + Object.entries(extra.risk).map(([d, l]) => d + " (" + l.length + " centres)").join(", ") + " ; " + extra.alerts.length + " alerte(s) en vigueur");
+} catch (e) { console.error("Échec du calcul des risques :", errTxt(e)); extra = { ...keep, riskError: errTxt(e).slice(0, 300) }; }
+save(closures, srcOut.filter(m => !m.experimental || m.okAt), true, extra);   // une source à l'essai n'apparaît dans l'app qu'après une première lecture réussie
