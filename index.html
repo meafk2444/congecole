@@ -556,7 +556,7 @@ function debugHtml(){
   const s=BY.get(SEL);if(s){const z=sourceFor(s);L.push(`École choisie : ${s.name} · centre dans la base = « ${s.cs} » · source = ${z?z.name:"aucune"}`)}
   return "<hr>"+L.map(esc).join("<br>");
 }
-function renderClosed(){   // n’affiche que les fermetures annoncées
+function renderConfirmed(){   // vue 1 : n’affiche que les fermetures annoncées
   const box=$("#closureText");if(!box)return;
   const none="Aucune fermeture n’a été annoncée pour le moment. Pour en être sûr, n’hésitez pas à visiter le site Web de votre centre de services scolaire.";
   if(!FEED){box.innerHTML=esc(feedMsg())+(DEBUG?debugHtml():"");return}
@@ -567,6 +567,45 @@ function renderClosed(){   // n’affiche que les fermetures annoncées
     return `<b>${esc(c.cs||(src&&src.cs)||c.source)}</b> : fermé ${dateLabel(c)} (${esc(what)})`;
   });
   box.innerHTML=(lines.length?lines.join("<br>"):esc(none))+(DEBUG?debugHtml():"");
+}
+/* ---------- la case « Fermetures annoncées » devient un carrousel de trois vues ---------- */
+const VIEWS=["Fermetures annoncées","Alertes météo","Centres les plus à risque"];
+let VIEW=Math.max(0,Math.min(2,store.get("cview",0)|0));
+function setView(i){VIEW=(i+VIEWS.length)%VIEWS.length;store.set("cview",VIEW);renderClosed()}
+function setupCarousel(){   // ajoute les flèches ‹ › dans le titre de la case (sauf si elles existent déjà dans le HTML)
+  const box=$("#closureText"),h2=box&&box.parentElement.querySelector("h2");
+  if(!h2)return;
+  if(!$("#closePrev")){
+    const st="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 .4em";
+    h2.innerHTML=`<button id="closePrev" class="arrow" aria-label="Vue précédente" style="${st}">‹</button><span id="closeTitle"></span><button id="closeNext" class="arrow" aria-label="Vue suivante" style="${st}">›</button>`;
+  }
+  $("#closePrev").onclick=()=>setView(VIEW-1);$("#closeNext").onclick=()=>setView(VIEW+1);
+  let x0=null;const z=box.parentElement;     // balayage horizontal sur téléphone
+  z.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+  z.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)setView(VIEW+(dx<0?1:-1))},{passive:true});
+}
+function renderClosed(){
+  const t=$("#closeTitle");if(t)t.textContent=VIEWS[VIEW];
+  [renderConfirmed,renderAlerts,renderRisk][VIEW]();
+}
+function renderAlerts(){   // vue 2 : alertes d’Environnement Canada (publiées par le robot) + phénomènes prévus pour l’école choisie
+  const box=$("#closureText");if(!box)return;
+  const a=INFO&&INFO.alerts,s=BY.get(SEL);
+  let h=!a?"Les alertes d’Environnement Canada sont indisponibles pour le moment.":!a.length?"Aucune alerte de tempête, de neige, de verglas, de vent ou de froid n’est en vigueur au Québec.":
+    a.map(x=>`<b>${esc(x.name.charAt(0).toUpperCase()+x.name.slice(1))}</b>${x.colour?` (${esc(x.colour)})`:""} : ${esc(x.regions.slice(0,8).join(", "))}${x.regions.length>8?"…":""}`).join("<br>");
+  if(s&&W&&W.id===SEL&&W.sc&&W.sc.w.length)h+=`<br><br>Phénomènes prévus pour ${esc(s.name)} : ${esc(W.sc.w.join(" · "))}`;
+  if(a)h+=`<br><span class="fine">Source : Environnement et Changement climatique Canada${INFO.riskAt?" · "+esc(ago(INFO.riskAt)):""}</span>`;
+  box.innerHTML=h;
+}
+function renderRisk(){   // vue 3 : centres de services au plus fort risque pour le jour affiché
+  const box=$("#closureText");if(!box)return;
+  const key=targetKey(),list=INFO&&INFO.risk&&INFO.risk[key];
+  if(!list){box.textContent="Les prévisions par centre de services sont indisponibles pour le moment.";return}
+  const m=new Map(list.map(x=>[x.key,{...x}]));
+  CLOSURES.filter(c=>(c.date||today())===key&&c.key).forEach(c=>{const x=m.get(c.key)||{key:c.key,name:c.cs||c.key,w:[]};x.s=100;x.closed=true;m.set(c.key,x)});   // fermeture annoncée = 100 %
+  const rows=[...m.values()].filter(x=>x.closed||x.s>=20).sort((a,b)=>b.s-a.s).slice(0,8);
+  box.innerHTML=(rows.length?rows.map((x,i)=>`${i+1}. <b>${esc(x.name)}</b> : ${x.closed?"fermeture annoncée · 100 %":x.s+" %"}${!x.closed&&x.w&&x.w[0]?" · "+esc(x.w[0]):""}`).join("<br>"):"Aucun centre de services n’a un risque estimé supérieur à 20 % pour ce jour.")+
+    `<br><span class="fine">Estimation météo et alertes pour le ${esc(dayLabel().toLowerCase())}, au centre de chaque territoire. Ce n’est pas une annonce officielle.</span>`;
 }
 function renderUpdated(){
   const e=$("#maj")||$(".lastupdate");if(!e)return;
@@ -645,7 +684,7 @@ async function refresh(){   // relit l’état des fermetures sans recharger la 
 }
 function fail(m){setText("#closureText",m);console.warn(m,DIAG)}
 (async()=>{
-  $("#detail").hidden=true;$("#followedSchools").innerHTML="";setText("#closureText","Chargement…");setText(".lastupdate","Chargement…");
+  $("#detail").hidden=true;setupCarousel();$("#followedSchools").innerHTML="";setText("#closureText","Chargement…");setText(".lastupdate","Chargement…");
   if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
   initPush();
   document.querySelectorAll(".niveau").forEach(b=>b.addEventListener("click",()=>setLvl(LV[b.dataset.niveau])));
