@@ -1,0 +1,1010 @@
+{
+ "updated": "2026-12-05 12 h 53",
+ "updatedAt": "2026-12-05T17:53:56.932Z",
+ "active": false,
+ "sources": [
+  {
+   "name": "Phares – annonces",
+   "url": "https://www.cssphares.gouv.qc.ca/info-suspension",
+   "key": "phares",
+   "cs": "Phares",
+   "checkedAt": "2026-12-04T18:19:54.802Z",
+   "ok": true,
+   "okAt": "2026-12-04T18:19:54.802Z",
+   "error": "",
+   "siteUpdated": "04 décembre à 02:00"
+  },
+  {
+   "name": "Chic-Chocs – annonces",
+   "url": "https://csscc.gouv.qc.ca/info-suspension/",
+   "key": "chic_chocs",
+   "cs": "Chic-Chocs",
+   "checkedAt": "2026-12-04T18:19:54.802Z",
+   "ok": true,
+   "okAt": "2026-12-04T18:19:54.802Z",
+   "error": "",
+   "siteUpdated": "04 décembre à 00:00"
+  },
+  {
+   "name": "Découvreurs – annonces",
+   "url": "https://www.cssdd.gouv.qc.ca/nouvelles/",
+   "key": "decouvreurs",
+   "cs": "Découvreurs",
+   "checkedAt": "2026-12-04T18:19:54.802Z",
+   "ok": true,
+   "okAt": "2026-12-04T18:19:54.802Z",
+   "error": ""
+  }
+ ],
+ "closures": [],
+ "risk": {
+  "2026-12-04": [
+   {
+    "key": "des_iles",
+    "name": "Îles",
+    "s": 18,
+    "w": [
+     "Rafales de 76 km/h"
+    ]
+   },
+   {
+    "key": "chic_chocs",
+    "name": "Chic-Chocs",
+    "s": 18,
+    "w": [
+     "Rafales de 77 km/h"
+    ]
+   },
+   {
+    "key": "rene_levesque",
+    "name": "René-Lévesque",
+    "s": 18,
+    "w": [
+     "Rafales de 77 km/h"
+    ]
+   },
+   {
+    "key": "littoral",
+    "name": "Littoral",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "monts_et_marees",
+    "name": "Monts-et-Marées",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "phares",
+    "name": "Phares",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "fleuve_et_des_lacs",
+    "name": "Fleuve-et-des-Lacs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "kamouraska",
+    "name": "Kamouraska–Rivière-du-Loup",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "pays_des_bleuets",
+    "name": "Pays-des-Bleuets",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lac_saint_jean",
+    "name": "Lac-Saint-Jean",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "rives_du_saguenay",
+    "name": "Rives-du-Saguenay",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "jonquiere",
+    "name": "De La Jonquière",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "charlevoix",
+    "name": "Charlevoix",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "capitale",
+    "name": "Capitale",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "decouvreurs",
+    "name": "Découvreurs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "premieres_seigneuries",
+    "name": "Premières-Seigneuries",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "portneuf",
+    "name": "Portneuf",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "chemin_du_roy",
+    "name": "Chemin-du-Roy",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "energie",
+    "name": "Énergie",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "hauts_cantons",
+    "name": "Hauts-Cantons",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "region_de_sherbrooke",
+    "name": "Région-de-Sherbrooke",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "sommets",
+    "name": "Sommets",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "crie",
+    "name": "Crie (Cree School Board)",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "pointe_de_l_ile",
+    "name": "Pointe-de-l’Île",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "de_montreal",
+    "name": "Montréal",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "marguerite_bourgeoys",
+    "name": "Marguerite-Bourgeoys",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "kativik",
+    "name": "Kativik",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "draveurs",
+    "name": "Draveurs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "portages_de_l_outaouais",
+    "name": "Portages-de-l’Outaouais",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "coeur_des_vallees",
+    "name": "Cœur-des-Vallées",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "hauts_bois_de_l_outaouais",
+    "name": "Hauts-Bois-de-l’Outaouais",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lac_temiscamingue",
+    "name": "Lac-Témiscamingue",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "rouyn_noranda",
+    "name": "Rouyn-Noranda",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "harricana",
+    "name": "Harricana",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "or_et_des_bois",
+    "name": "Or-et-des-Bois",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lac_abitibi",
+    "name": "Lac-Abitibi",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "estuaire",
+    "name": "Estuaire",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "fer",
+    "name": "Fer",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "moyenne_cote_nord",
+    "name": "Moyenne-Côte-Nord",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "baie_james",
+    "name": "Baie-James",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "cote_du_sud",
+    "name": "Côte-du-Sud",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "appalaches",
+    "name": "Appalaches",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "beauce_etchemin",
+    "name": "Beauce-Etchemin",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "navigateurs",
+    "name": "Navigateurs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "laval",
+    "name": "Laval",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "affluents",
+    "name": "Affluents",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "samares",
+    "name": "Samares",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "mille_iles",
+    "name": "Mille-Îles",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "riviere_du_nord",
+    "name": "Rivière-du-Nord",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "des_laurentides",
+    "name": "Laurentides",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "hautes_laurentides",
+    "name": "Hautes-Laurentides",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "sorel_tracy",
+    "name": "Sorel-Tracy",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "saint_hyacinthe",
+    "name": "Saint-Hyacinthe",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "hautes_rivieres",
+    "name": "Hautes-Rivières",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "marie_victorin",
+    "name": "Marie-Victorin",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "patriotes",
+    "name": "Patriotes",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "val_des_cerfs",
+    "name": "Val-des-Cerfs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "grandes_seigneuries",
+    "name": "Grandes-Seigneuries",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "vallee_des_tisserands",
+    "name": "Vallée-des-Tisserands",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "trois_lacs",
+    "name": "Trois-Lacs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "riveraine",
+    "name": "Riveraine",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "bois_francs",
+    "name": "Bois-Francs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "chenes",
+    "name": "Chênes",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "central_quebec",
+    "name": "Central Québec",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "eastern_shores",
+    "name": "Eastern Shores",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "eastern_townships",
+    "name": "Eastern Townships",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "riverside",
+    "name": "Riverside",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "sir_wilfrid_laurier",
+    "name": "Sir Wilfrid Laurier",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "western_quebec",
+    "name": "Western Québec",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "english_montreal",
+    "name": "English Montréal",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lester_b_pearson",
+    "name": "Lester B. Pearson",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "new_frontiers",
+    "name": "New Frontiers",
+    "s": 0,
+    "w": []
+   }
+  ],
+  "2026-12-07": [
+   {
+    "key": "monts_et_marees",
+    "name": "Monts-et-Marées",
+    "s": 78,
+    "w": [
+     "Neige modérée : 9 cm",
+     "Pluie verglaçante prévue",
+     "Rafales de 95 km/h"
+    ]
+   },
+   {
+    "key": "eastern_shores",
+    "name": "Eastern Shores",
+    "s": 60,
+    "w": [
+     "Forte neige : 15 cm",
+     "Rafales de 75 km/h"
+    ]
+   },
+   {
+    "key": "fleuve_et_des_lacs",
+    "name": "Fleuve-et-des-Lacs",
+    "s": 56,
+    "w": [
+     "Pluie verglaçante prévue",
+     "Rafales de 85 km/h"
+    ]
+   },
+   {
+    "key": "central_quebec",
+    "name": "Central Québec",
+    "s": 56,
+    "w": [
+     "Pluie verglaçante prévue",
+     "Rafales de 78 km/h"
+    ]
+   },
+   {
+    "key": "crie",
+    "name": "Crie (Cree School Board)",
+    "s": 32,
+    "w": [
+     "Neige modérée : 9 cm",
+     "Rafales de 55 km/h avec neige"
+    ]
+   },
+   {
+    "key": "estuaire",
+    "name": "Estuaire",
+    "s": 32,
+    "w": [
+     "Neige modérée : 12 cm",
+     "Rafales de 58 km/h avec neige"
+    ]
+   },
+   {
+    "key": "rene_levesque",
+    "name": "René-Lévesque",
+    "s": 32,
+    "w": [
+     "Neige modérée : 13 cm",
+     "Rafales de 65 km/h avec neige"
+    ]
+   },
+   {
+    "key": "phares",
+    "name": "Phares",
+    "s": 18,
+    "w": [
+     "Rafales de 80 km/h"
+    ]
+   },
+   {
+    "key": "kamouraska",
+    "name": "Kamouraska–Rivière-du-Loup",
+    "s": 18,
+    "w": [
+     "Rafales de 72 km/h"
+    ]
+   },
+   {
+    "key": "pays_des_bleuets",
+    "name": "Pays-des-Bleuets",
+    "s": 18,
+    "w": [
+     "Rafales de 72 km/h"
+    ]
+   },
+   {
+    "key": "lac_saint_jean",
+    "name": "Lac-Saint-Jean",
+    "s": 18,
+    "w": [
+     "Rafales de 72 km/h"
+    ]
+   },
+   {
+    "key": "chemin_du_roy",
+    "name": "Chemin-du-Roy",
+    "s": 18,
+    "w": [
+     "Rafales de 76 km/h"
+    ]
+   },
+   {
+    "key": "hauts_cantons",
+    "name": "Hauts-Cantons",
+    "s": 18,
+    "w": [
+     "Rafales de 93 km/h"
+    ]
+   },
+   {
+    "key": "region_de_sherbrooke",
+    "name": "Région-de-Sherbrooke",
+    "s": 18,
+    "w": [
+     "Rafales de 79 km/h"
+    ]
+   },
+   {
+    "key": "sommets",
+    "name": "Sommets",
+    "s": 18,
+    "w": [
+     "Rafales de 79 km/h"
+    ]
+   },
+   {
+    "key": "pointe_de_l_ile",
+    "name": "Pointe-de-l’Île",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "de_montreal",
+    "name": "Montréal",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "coeur_des_vallees",
+    "name": "Cœur-des-Vallées",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "fer",
+    "name": "Fer",
+    "s": 18,
+    "w": [
+     "Rafales de 74 km/h"
+    ]
+   },
+   {
+    "key": "des_iles",
+    "name": "Îles",
+    "s": 18,
+    "w": [
+     "Rafales de 107 km/h"
+    ]
+   },
+   {
+    "key": "chic_chocs",
+    "name": "Chic-Chocs",
+    "s": 18,
+    "w": [
+     "Rafales de 76 km/h"
+    ]
+   },
+   {
+    "key": "cote_du_sud",
+    "name": "Côte-du-Sud",
+    "s": 18,
+    "w": [
+     "Rafales de 77 km/h"
+    ]
+   },
+   {
+    "key": "appalaches",
+    "name": "Appalaches",
+    "s": 18,
+    "w": [
+     "Rafales de 74 km/h"
+    ]
+   },
+   {
+    "key": "affluents",
+    "name": "Affluents",
+    "s": 18,
+    "w": [
+     "Rafales de 70 km/h"
+    ]
+   },
+   {
+    "key": "mille_iles",
+    "name": "Mille-Îles",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "sorel_tracy",
+    "name": "Sorel-Tracy",
+    "s": 18,
+    "w": [
+     "Rafales de 79 km/h"
+    ]
+   },
+   {
+    "key": "saint_hyacinthe",
+    "name": "Saint-Hyacinthe",
+    "s": 18,
+    "w": [
+     "Rafales de 81 km/h"
+    ]
+   },
+   {
+    "key": "hautes_rivieres",
+    "name": "Hautes-Rivières",
+    "s": 18,
+    "w": [
+     "Rafales de 88 km/h"
+    ]
+   },
+   {
+    "key": "marie_victorin",
+    "name": "Marie-Victorin",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "patriotes",
+    "name": "Patriotes",
+    "s": 18,
+    "w": [
+     "Rafales de 83 km/h"
+    ]
+   },
+   {
+    "key": "val_des_cerfs",
+    "name": "Val-des-Cerfs",
+    "s": 18,
+    "w": [
+     "Rafales de 81 km/h"
+    ]
+   },
+   {
+    "key": "grandes_seigneuries",
+    "name": "Grandes-Seigneuries",
+    "s": 18,
+    "w": [
+     "Rafales de 79 km/h"
+    ]
+   },
+   {
+    "key": "vallee_des_tisserands",
+    "name": "Vallée-des-Tisserands",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "trois_lacs",
+    "name": "Trois-Lacs",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "riveraine",
+    "name": "Riveraine",
+    "s": 18,
+    "w": [
+     "Rafales de 76 km/h"
+    ]
+   },
+   {
+    "key": "bois_francs",
+    "name": "Bois-Francs",
+    "s": 18,
+    "w": [
+     "Rafales de 79 km/h"
+    ]
+   },
+   {
+    "key": "chenes",
+    "name": "Chênes",
+    "s": 18,
+    "w": [
+     "Rafales de 73 km/h"
+    ]
+   },
+   {
+    "key": "eastern_townships",
+    "name": "Eastern Townships",
+    "s": 18,
+    "w": [
+     "Rafales de 82 km/h"
+    ]
+   },
+   {
+    "key": "riverside",
+    "name": "Riverside",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "english_montreal",
+    "name": "English Montréal",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "new_frontiers",
+    "name": "New Frontiers",
+    "s": 18,
+    "w": [
+     "Rafales de 71 km/h"
+    ]
+   },
+   {
+    "key": "charlevoix",
+    "name": "Charlevoix",
+    "s": 10,
+    "w": [
+     "Rafales de 65 km/h avec neige"
+    ]
+   },
+   {
+    "key": "littoral",
+    "name": "Littoral",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "rives_du_saguenay",
+    "name": "Rives-du-Saguenay",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "jonquiere",
+    "name": "De La Jonquière",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "capitale",
+    "name": "Capitale",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "decouvreurs",
+    "name": "Découvreurs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "premieres_seigneuries",
+    "name": "Premières-Seigneuries",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "portneuf",
+    "name": "Portneuf",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "energie",
+    "name": "Énergie",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "marguerite_bourgeoys",
+    "name": "Marguerite-Bourgeoys",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "kativik",
+    "name": "Kativik",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "draveurs",
+    "name": "Draveurs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "portages_de_l_outaouais",
+    "name": "Portages-de-l’Outaouais",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "hauts_bois_de_l_outaouais",
+    "name": "Hauts-Bois-de-l’Outaouais",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lac_temiscamingue",
+    "name": "Lac-Témiscamingue",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "rouyn_noranda",
+    "name": "Rouyn-Noranda",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "harricana",
+    "name": "Harricana",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "or_et_des_bois",
+    "name": "Or-et-des-Bois",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lac_abitibi",
+    "name": "Lac-Abitibi",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "moyenne_cote_nord",
+    "name": "Moyenne-Côte-Nord",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "baie_james",
+    "name": "Baie-James",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "beauce_etchemin",
+    "name": "Beauce-Etchemin",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "navigateurs",
+    "name": "Navigateurs",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "laval",
+    "name": "Laval",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "samares",
+    "name": "Samares",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "riviere_du_nord",
+    "name": "Rivière-du-Nord",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "des_laurentides",
+    "name": "Laurentides",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "hautes_laurentides",
+    "name": "Hautes-Laurentides",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "sir_wilfrid_laurier",
+    "name": "Sir Wilfrid Laurier",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "western_quebec",
+    "name": "Western Québec",
+    "s": 0,
+    "w": []
+   },
+   {
+    "key": "lester_b_pearson",
+    "name": "Lester B. Pearson",
+    "s": 0,
+    "w": []
+   }
+  ]
+ },
+ "alerts": [],
+ "riskAt": "2026-12-04T09:35:53.920Z"
+}
