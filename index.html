@@ -553,6 +553,7 @@ function debugHtml(){
     L.push(`  dernière tentative : ${ago(z.checkedAt)||"?"} · ${z.ok===false?"ÉCHEC : "+(z.error||"cause inconnue"):"réussie"}${z.siteUpdated?" · mise à jour du site : "+z.siteUpdated:""}`);
     if(!n){const k=flat(z.key||z.cs||"").slice(0,6),c=[...new Set(ALL.filter(s=>s.csf.includes(k)).map(s=>s.cs))].slice(0,5);L.push("  centres de la base contenant « "+k+" » : "+(c.join(" | ")||"aucun"))}
   });
+  if(INFO&&INFO.risk){const k=targetKey(),l=INFO.risk[k];L.push(`Risques : ${l?l.length+" centres évalués pour "+k:"aucun pour "+k+" (dates disponibles : "+Object.keys(INFO.risk).join(", ")+")"}${INFO.riskN?" sur "+INFO.riskN+" localisés":""}${INFO.riskNoMatch&&INFO.riskNoMatch.length?" · sans école trouvée : "+INFO.riskNoMatch.join(", "):""}${INFO.riskError?" · ERREUR : "+INFO.riskError:""}`)}else if(INFO)L.push("Risques : absents du fichier de statuts"+(INFO.riskError?" · ERREUR : "+INFO.riskError:""));
   const s=BY.get(SEL);if(s){const z=sourceFor(s);L.push(`École choisie : ${s.name} · centre dans la base = « ${s.cs} » · source = ${z?z.name:"aucune"}`)}
   return "<hr>"+L.map(esc).join("<br>");
 }
@@ -569,23 +570,31 @@ function renderConfirmed(){   // vue 1 : n’affiche que les fermetures annoncé
   box.innerHTML=(lines.length?lines.join("<br>"):esc(none))+(DEBUG?debugHtml():"");
 }
 /* ---------- la case « Fermetures annoncées » devient un carrousel de trois vues ---------- */
-const VIEWS=["Fermetures annoncées","Alertes météo","Centres les plus à risque"];
+const VIEWS=["Fermetures annoncées","Alertes météo","Plus à risque"];
 let VIEW=Math.max(0,Math.min(2,store.get("cview",0)|0));
 function setView(i){VIEW=(i+VIEWS.length)%VIEWS.length;store.set("cview",VIEW);renderClosed()}
-function setupCarousel(){   // ajoute les flèches ‹ › dans le titre de la case (sauf si elles existent déjà dans le HTML)
+function fitTitle(){   // le titre reste sur une seule ligne : on réduit la taille au besoin
+  const t=$("#closeTitle");if(!t)return;
+  t.style.fontSize="1em";let f=1;
+  while(t.scrollWidth>t.clientWidth+1&&f>0.55){f-=0.05;t.style.fontSize=f.toFixed(2)+"em"}
+}
+function setupCarousel(){   // flèches ‹ › fixées aux deux bouts du titre : elles ne bougent jamais, quel que soit le titre
   const box=$("#closureText"),h2=box&&box.parentElement.querySelector("h2");
   if(!h2)return;
   if(!$("#closePrev")){
-    const st="background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0 .4em";
-    h2.innerHTML=`<button id="closePrev" class="arrow" aria-label="Vue précédente" style="${st}">‹</button><span id="closeTitle"></span><button id="closeNext" class="arrow" aria-label="Vue suivante" style="${st}">›</button>`;
+    const ar="background:none;border:0;color:inherit;font:inherit;line-height:1;cursor:pointer;flex:none;width:1.5em;height:1.5em;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent";
+    h2.style.cssText+=";display:flex;align-items:center;justify-content:space-between;gap:.2em";
+    h2.innerHTML=`<button id="closePrev" class="arrow" aria-label="Vue précédente" style="${ar}">‹</button><span id="closeTitle" style="flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden"></span><button id="closeNext" class="arrow" aria-label="Vue suivante" style="${ar}">›</button>`;
   }
   $("#closePrev").onclick=()=>setView(VIEW-1);$("#closeNext").onclick=()=>setView(VIEW+1);
   let x0=null;const z=box.parentElement;     // balayage horizontal sur téléphone
   z.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
   z.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>60)setView(VIEW+(dx<0?1:-1))},{passive:true});
+  $("#closeTitle").textContent=VIEWS[VIEW];
+  window.addEventListener("resize",fitTitle);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);
 }
 function renderClosed(){
-  const t=$("#closeTitle");if(t)t.textContent=VIEWS[VIEW];
+  const t=$("#closeTitle");if(t){t.textContent=VIEWS[VIEW];fitTitle()}
   [renderConfirmed,renderAlerts,renderRisk][VIEW]();
 }
 function renderAlerts(){   // vue 2 : alertes d’Environnement Canada (publiées par le robot) + phénomènes prévus pour l’école choisie
@@ -603,9 +612,9 @@ function renderRisk(){   // vue 3 : centres de services au plus fort risque pour
   if(!list){box.textContent="Les prévisions par centre de services sont indisponibles pour le moment.";return}
   const m=new Map(list.map(x=>[x.key,{...x}]));
   CLOSURES.filter(c=>(c.date||today())===key&&c.key).forEach(c=>{const x=m.get(c.key)||{key:c.key,name:c.cs||c.key,w:[]};x.s=100;x.closed=true;m.set(c.key,x)});   // fermeture annoncée = 100 %
-  const rows=[...m.values()].filter(x=>x.closed||x.s>=20).sort((a,b)=>b.s-a.s).slice(0,8);
-  box.innerHTML=(rows.length?rows.map((x,i)=>`${i+1}. <b>${esc(x.name)}</b> : ${x.closed?"fermeture annoncée · 100 %":x.s+" %"}${!x.closed&&x.w&&x.w[0]?" · "+esc(x.w[0]):""}`).join("<br>"):"Aucun centre de services n’a un risque estimé supérieur à 20 % pour ce jour.")+
-    `<br><span class="fine">Estimation météo et alertes pour le ${esc(dayLabel().toLowerCase())}, au centre de chaque territoire. Ce n’est pas une annonce officielle.</span>`;
+  const all=[...m.values()],rows=all.filter(x=>x.closed||x.s>0).sort((a,b)=>b.s-a.s).slice(0,8),rest=all.length-rows.length;
+  box.innerHTML=(rows.length?rows.map((x,i)=>`${i+1}. <b>${esc(x.name)}</b> : ${x.closed?"fermeture annoncée · 100 %":x.s+" %"}${!x.closed&&x.w&&x.w[0]?" · "+esc(x.w[0]):""}`).join("<br>"):"Aucun centre de services n’a de risque météo pour ce jour.")+
+    `<br><span class="fine">${rest>0?rest+" autre"+(rest>1?"s":"")+" centre"+(rest>1?"s":"")+" évalué"+(rest>1?"s":"")+" : risque nul. ":""}Estimation météo et alertes pour le ${esc(dayLabel().toLowerCase())}, au centre de chaque territoire. Ce n’est pas une annonce officielle.</span>`;
 }
 function renderUpdated(){
   const e=$("#maj")||$(".lastupdate");if(!e)return;
