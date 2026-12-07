@@ -270,7 +270,7 @@ const FILES={"data/public.csv":DQ+"fbcb0e03-1f1a-4467-a6f8-2c275dc0056d/download
 /* Notifications en arrière-plan : coller ici l’« App ID » de OneSignal (voir le guide). Laisser vide pour les désactiver. */
 const ONESIGNAL_APP_ID="";
 const CONFIG={
-  staleMin:60,            // au-delà de ce délai sans vérification réussie : « non vérifié récemment »
+  staleMin:90,            // au-delà de ce délai sans vérification réussie : « non vérifié récemment »
   autoFollow:false        // true : choisir une école dans la recherche la suit aussitôt
 };   // au-delà de ce délai sans vérification réussie, une source est « non vérifiée récemment »
 const KEY="cg.schools.v2";
@@ -708,7 +708,7 @@ function fail(m){setText("#closureText",m);console.warn(m,DIAG)}
   setLvl(LVL);renderFollowed();renderClosed();renderUpdated();pushSync();
   const sel=store.get("sel",null);if(sel&&BY.has(sel))pick(sel);else renderDetail();
   checkNotifs();
-  setInterval(refresh,2*60*1000);                       // relit l’état publié par le robot
+  setInterval(refresh,60*1000);                       // relit l’état publié par le robot
   setInterval(renderUpdated,30*1000);                   // « il y a x minutes »
   setInterval(()=>{renderDetail();renderFollowed();renderClosed();const s=BY.get(SEL);if(s&&W&&W.key!==targetKey()){lastMeteo=s.id;meteo(s)}},60*1000);   // et on change de jour à midi   // la fraîcheur change avec le temps
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
