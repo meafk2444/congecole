@@ -96,5 +96,5 @@ export async function computeRisk({ today, nextDay, fetchJson, readText }) {
     if (a.region) g.regions.add(a.region); g.end = Math.max(g.end || 0, a.end || 0); groups.set(k, g); }
   const alerts = [...groups.values()].sort((a, b) => (CR[b.colour] || 0) - (CR[a.colour] || 0) || b.p - a.p)
     .map(g => ({ name: g.name, colour: g.colour, regions: [...g.regions].sort((x, y) => x.localeCompare(y, "fr")), expires: g.end ? new Date(g.end).toISOString() : "" }));
-  return { risk, alerts, riskAt: new Date().toISOString() };
+  return { risk, alerts, riskAt: new Date().toISOString(), riskN: pts.length, riskNoMatch: centres.filter(c => !acc.has(c.key)).map(c => c.key) };
 }
