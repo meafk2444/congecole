@@ -1,15 +1,13 @@
 [
  {
-  "enabled": true,
+  "enabled": false,
   "name": "Kamouraska–Rivière-du-Loup – annonces",
   "key": "kamouraska",
   "cs": "Kamouraska–Rivière-du-Loup",
   "region": "Bas-Saint-Laurent",
   "type": "francophone",
   "url": "https://infofermeture.csskamloup.gouv.qc.ca",
-  "parser": "infosuspension",
-  "experimental": true,
-  "method": "Site dédié aux fermetures (infofermeture)",
+  "method": "Site dédié aux fermetures (infofermeture) : format différent des pages Info-suspension, lecteur à écrire",
   "confidence": "Élevée",
   "site": "https://www.csskamloup.gouv.qc.ca"
  },
@@ -25,7 +23,8 @@
   "experimental": true,
   "method": "Page Info-suspension",
   "confidence": "Faible",
-  "site": "https://www.cssmm.gouv.qc.ca"
+  "site": "https://www.cssmm.gouv.qc.ca",
+  "insecureTls": true
  },
  {
   "enabled": true,
